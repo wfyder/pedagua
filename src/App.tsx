@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { AudioLines, ChevronRight, CircleHelp, Contrast, Droplets, List, MapPin, MessageCircle, Phone, Search, ShieldCheck, TriangleAlert, Volume2 } from 'lucide-react'
-import { normalize, rainfall, safety, simulation, timestamp } from '../shared/monitor'
+import { normalize, rainfall, simulation, timestamp } from '../shared/monitor'
+import { districtNarration, recordingPath } from '../shared/narration'
 import type { District } from '../shared/contracts'
 import { loadDistricts, localCatalog } from './services'
 import { Assistant } from './Assistant'
@@ -31,7 +32,7 @@ export default function App() {
   const voice = useVoice()
   const active = records.find(district => district.id === selected) ?? initialDistrict
   const details = active.monitoramento
-  const spokenDistrict = `${active.name}, Salvador. Chuva ilustrativa em ${details.periodo_horas} horas: ${rainfall(details)}. Nível de atenção: ${details.rotulo}. ${details.orientacao} ${safety}`
+  const spokenDistrict = districtNarration(active)
   const filteredDistricts = records.filter(item => normalize(item.name).includes(normalize(listFilter)))
   const [catalogNotice, setCatalogNotice] = useState('')
 
@@ -111,7 +112,7 @@ export default function App() {
             <dl className="metadata"><div><dt>Data do cenário</dt><dd>{timestamp(details)}</dd></div></dl>
             <div className={`guidance ${active.nivel}`}><TriangleAlert size={19} aria-hidden="true" /><p>{details.orientacao}</p></div>
           </article>
-          <button className="button primary listen" onClick={() => voice.speak(spokenDistrict)}>{voice.speaking ? <AudioLines size={20} /> : <Volume2 size={20} />}{voice.speaking ? 'Parar leitura' : 'Ouvir informações deste bairro'}</button>
+          <button className="button primary listen" onClick={() => voice.playRecording(recordingPath(active.id, spokenDistrict), spokenDistrict)}>{voice.speaking ? <AudioLines size={20} /> : <Volume2 size={20} />}{voice.speaking ? 'Parar leitura' : 'Ouvir informações deste bairro'}</button>
           {voice.message && <p role="status">{voice.message}</p>}
         </div>
         <Suspense fallback={<p className="panel map-loading" role="status">Carregando mapa…</p>}><CityMap active={active} records={records} focusRequest={focusRequest} onSelect={select} onList={() => { setListFilter(''); setScreen('list') }} /></Suspense>
