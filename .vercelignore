@@ -1,0 +1,5 @@
+grok api key.txt
+.env
+.env.*
+!.env.example
+tests/

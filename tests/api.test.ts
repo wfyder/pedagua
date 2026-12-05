@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { classify } from '../server/monitor.ts'
+import { handleRequest } from '../server/routes.ts'
+import { createVoiceSession, guardVoiceSession } from '../server/grok.ts'
+import { HttpError } from '../server/http.ts'
+import { answerSchema, catalogSchema, districtSchema, monitoringSchema, occurrencesSchema } from '../shared/contracts.ts'
+
+const time = '2026-12-04T17:30:00Z'
+test('cortes do cenário e medições inválidas', () => {
+  for (const [mm, level] of [[0, 'observacao'], [79.99, 'observacao'], [80, 'atencao'], [119.99, 'atencao'], [120, 'alerta'], [149.99, 'alerta'], [150, 'alerta_maximo'], [null, 'desconhecido'], [-1, 'desconhecido'], [NaN, 'desconhecido'], [Infinity, 'desconhecido']] as const) {
+    assert.equal(classify({ mm, recordedAt: time }), level)
+  }
+  for (const recordedAt of [null, '', 'ontem', '2026-02-30T00:00:00Z']) assert.equal(classify({ mm: 155, recordedAt }), 'desconhecido')
+})
+
+function get(path: string) { return handleRequest(new Request('http://localhost/api/' + path)) }
+function post(path: string, body: string, type = 'application/json') {
+  return handleRequest(new Request('http://localhost/api/' + path, { method: 'POST', body, headers: { 'Content-Type': type } }))
+}
+
+test('catálogo, compatibilidade com ?id, detalhes, monitoramento e ocorrências', async () => {
+  const catalog = catalogSchema.parse(await (await get('bairros')).json())
+  assert.equal(catalog.bairros.length, 170)
+  for (const item of catalog.bairros) {
+    assert.equal(typeof item.monitoramento.chuva_acumulada_mm, 'number')
+    assert.ok(item.monitoramento.atualizado_em)
+    const legacy = catalogSchema.parse(await (await get('bairros?id=' + item.id)).json())
+    assert.deepEqual(legacy.bairros, [item])
+    const base = 'bairros/' + item.id
+    assert.deepEqual(districtSchema.parse(await (await get(base)).json()), item)
+    const m = monitoringSchema.parse(await (await get(base + '/monitoramento')).json())
+    assert.deepEqual(m, item.monitoramento)
+    assert.equal(m.alerta_oficial, false)
+    assert.deepEqual(occurrencesSchema.parse(await (await get(base + '/ocorrencias')).json()).ocorrencias, [])
+  }
+})
+test('pergunta usa o bairro falado e os dados do servidor', async () => {
+  const ask = async (pergunta: string, bairro = 'bom-jua') => answerSchema.parse(await (await post('assistente', JSON.stringify({ bairro, pergunta }))).json())
+  const first = await ask('Quanto choveu em Valéria?')
+  assert.equal(first.bairro, 'valeria')
+  const valeria = monitoringSchema.parse(await (await get('bairros/valeria/monitoramento')).json())
+  for (const fact of [`${valeria.chuva_acumulada_mm} mm`, '72 horas', 'Mock API', valeria.rotulo.toLowerCase(), 'simulad']) assert.ok(first.resposta.includes(fact))
+  assert.ok((await ask('Qual a fonte?', first.bairro)).resposta.includes('Valéria'))
+  assert.match((await ask('E São Caetano?')).resposta, /São Caetano.*[0-9]+ mm/)
+  assert.ok((await ask('Há ocorrências?')).resposta.includes('não fornece registros'))
+  assert.ok((await ask('Devo evacuar?')).resposta.includes('199'))
+  assert.ok((await ask('Quanto choveu em Recife?')).resposta.includes('não foi identificado'))
+})
+test('erros HTTP são tipados e usam códigos apropriados', async () => {
+  for (const [response, status] of [
+    [await get('bairros/inexistente/monitoramento'), 404], [await get('bairros/teste/extra'), 404],
+    [await post('bairros', '{}'), 405], [await get('voz/sessao'), 405],
+    [await post('assistente', '[]'), 400], [await post('assistente', '{'), 400],
+    [await post('assistente', '{"bairro":"valeria","pergunta":"   "}'), 400],
+    [await post('assistente', JSON.stringify({ bairro: 'valeria', pergunta: 'x'.repeat(301) })), 400],
+    [await post('assistente', 'x'.repeat(3001)), 413], [await post('assistente', '{}', 'text/plain'), 415],
+    [await post('voz/sessao', '{"bairro":"ausente"}'), 404], [await post('voz/sessao', '{"bairro":"valeria","token":"extra"}'), 400],
+  ] as const) {
+    assert.equal(response.status, status)
+    assert.equal(typeof (await response.json()).erro, 'string')
+  }
+})
+
+test('sessão expõe apenas o token temporário e a expiração', async () => {
+  const expected = { value: 'ephemeral-demo', expires_at: Math.ceil(Date.now() / 1000) + 60 }
+  const output = await createVoiceSession('private-test', async (url, init) => {
+    assert.equal(url, 'https://api.x.ai/v1/realtime/client_secrets')
+    assert.equal(new Headers(init?.headers).get('Authorization'), 'Bearer private-test')
+    assert.deepEqual(JSON.parse(String(init?.body)), { expires_after: { seconds: 60 } })
+    return Response.json({ ...expected, extra: 'privado' })
+  })
+  assert.deepEqual(output, expected)
+})
+test('voz trata chave ausente, falhas HTTP, perda de rede, timeout e token inválido', async () => {
+  const scenarios: [string, typeof fetch, number][] = [
+    ['', async () => { throw new Error() }, 503], ['test', async () => new Response(null, { status: 401 }), 502],
+    ['test', async () => new Response(null, { status: 429 }), 429], ['test', async () => { throw new TypeError() }, 502],
+    ['test', async () => { throw new DOMException('', 'TimeoutError') }, 504],
+    ['test', async () => Response.json({ value: 'expired', expires_at: 1 }), 502],
+    ['test', async () => Response.json({ value: 'test', expires_at: 9999999999 }), 502],
+    ['test', async () => new Response('inválido'), 502],
+  ]
+  for (const [key, request, status] of scenarios) await assert.rejects(createVoiceSession(key, request), error => error instanceof HttpError && error.status === status)
+})
+
+test('limite local da voz expira e é independente por cliente', () => {
+  const req = new Request('http://localhost/api/voz/sessao')
+  const now = Date.now()
+  for (let n = 0; n < 5; n++) guardVoiceSession(req, now)
+  assert.throws(() => guardVoiceSession(req, now), e => e instanceof HttpError && e.status === 429)
+  guardVoiceSession(new Request(req, { headers: { 'x-vercel-forwarded-for': '192.0.2.1' } }), now)
+  guardVoiceSession(req, now + 60000)
+  assert.throws(() => guardVoiceSession(new Request(req, { headers: { 'sec-fetch-site': 'cross-site' } })), e => e instanceof HttpError && e.status === 403)
+})

@@ -1,0 +1,1532 @@
+[
+ {
+  "id": "patamares",
+  "name": "Patamares",
+  "center": [
+   -38.402488,
+   -12.94913
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "imbui",
+  "name": "Imbuí",
+  "center": [
+   -38.43401,
+   -12.96846
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "aguas-claras",
+  "name": "Águas Claras",
+  "center": [
+   -38.438614,
+   -12.89128
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "lapinha",
+  "name": "Lapinha",
+  "center": [
+   -38.499155,
+   -12.955875
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "nazare",
+  "name": "Nazaré",
+  "center": [
+   -38.508504,
+   -12.97643
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "tororo",
+  "name": "Tororó",
+  "center": [
+   -38.507233,
+   -12.984715
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "barris",
+  "name": "Barris",
+  "center": [
+   -38.513836,
+   -12.98667
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "garcia",
+  "name": "Garcia",
+  "center": [
+   -38.513048,
+   -12.991905
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "macaubas",
+  "name": "Macaúbas",
+  "center": [
+   -38.495864,
+   -12.966175
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "barbalho",
+  "name": "Barbalho",
+  "center": [
+   -38.499887,
+   -12.964675
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "saude",
+  "name": "Saúde",
+  "center": [
+   -38.505857,
+   -12.972585
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "santo-antonio",
+  "name": "Santo Antônio",
+  "center": [
+   -38.503546,
+   -12.965035
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "vitoria",
+  "name": "Vitória",
+  "center": [
+   -38.526038,
+   -12.99281
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "canela",
+  "name": "Canela",
+  "center": [
+   -38.521391,
+   -12.99302
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "alto-das-pombas",
+  "name": "Alto das Pombas",
+  "center": [
+   -38.51369,
+   -13.00081
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "nordeste-de-amaralina",
+  "name": "Nordeste de Amaralina",
+  "center": [
+   -38.471254,
+   -13.008505
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "vale-das-pedrinhas",
+  "name": "Vale das Pedrinhas",
+  "center": [
+   -38.482375,
+   -13.008435
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "chapada-do-rio-vermelho",
+  "name": "Chapada do Rio Vermelho",
+  "center": [
+   -38.480842,
+   -13.00405
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "santa-cruz",
+  "name": "Santa Cruz",
+  "center": [
+   -38.475719,
+   -13.002195
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "itaigara",
+  "name": "Itaigara",
+  "center": [
+   -38.468363,
+   -12.99258
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "caminho-das-arvores",
+  "name": "Caminho das Árvores",
+  "center": [
+   -38.458551,
+   -12.98282
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "stiep",
+  "name": "STIEP",
+  "center": [
+   -38.445826,
+   -12.981715
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "capelinha",
+  "name": "Capelinha",
+  "center": [
+   -38.483419,
+   -12.92928
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "boa-vista-de-sao-caetano",
+  "name": "Boa Vista de São Caetano",
+  "center": [
+   -38.478116,
+   -12.92475
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "sao-caetano",
+  "name": "São Caetano",
+  "center": [
+   -38.477855,
+   -12.933335
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "fazenda-grande-do-retiro",
+  "name": "Fazenda Grande do Retiro",
+  "center": [
+   -38.478068,
+   -12.943565
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "bom-jua",
+  "name": "Bom Juá",
+  "center": [
+   -38.471422,
+   -12.944045
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "federacao",
+  "name": "Federação",
+  "center": [
+   -38.502489,
+   -12.99978
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "engenho-velho-da-federacao",
+  "name": "Engenho Velho da Federação",
+  "center": [
+   -38.495632,
+   -13.00011
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "dom-avelar",
+  "name": "Dom Avelar",
+  "center": [
+   -38.447768,
+   -12.90324
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "porto-seco-piraja",
+  "name": "Porto Seco Pirajá",
+  "center": [
+   -38.453729,
+   -12.90939
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "santa-monica",
+  "name": "Santa Mônica",
+  "center": [
+   -38.484564,
+   -12.950495
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "cidade-nova",
+  "name": "Cidade Nova",
+  "center": [
+   -38.485108,
+   -12.964875
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "pau-miudo",
+  "name": "Pau Miúdo",
+  "center": [
+   -38.481727,
+   -12.96304
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "iapi",
+  "name": "IAPI",
+  "center": [
+   -38.479566,
+   -12.953495
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "retiro",
+  "name": "Retiro",
+  "center": [
+   -38.475825,
+   -12.960305
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "centro-administrativo-da-bahia",
+  "name": "Centro Administrativo da Bahia",
+  "center": [
+   -38.430968,
+   -12.948315
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "novo-horizonte",
+  "name": "Novo Horizonte",
+  "center": [
+   -38.436562,
+   -12.94105
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "cosme-de-farias",
+  "name": "Cosme de Farias",
+  "center": [
+   -38.489218,
+   -12.98048
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "boa-vista-de-brotas",
+  "name": "Boa Vista de Brotas",
+  "center": [
+   -38.500337,
+   -12.98307
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "nova-sussuarana",
+  "name": "Nova Sussuarana",
+  "center": [
+   -38.43453,
+   -12.935925
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "sussuarana",
+  "name": "Sussuarana",
+  "center": [
+   -38.444537,
+   -12.93321
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "granjas-rurais-presidente-vargas",
+  "name": "Granjas Rurais Presidente Vargas",
+  "center": [
+   -38.459663,
+   -12.92139
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "calabetao",
+  "name": "Calabetão",
+  "center": [
+   -38.46783,
+   -12.9316
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "jardim-santo-inacio",
+  "name": "Jardim Santo Inácio",
+  "center": [
+   -38.461645,
+   -12.92905
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "mata-escura",
+  "name": "Mata Escura",
+  "center": [
+   -38.454325,
+   -12.93169
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "arraial-do-retiro",
+  "name": "Arraial do Retiro",
+  "center": [
+   -38.466325,
+   -12.94465
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "barreiras",
+  "name": "Barreiras",
+  "center": [
+   -38.458307,
+   -12.944825
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "engomadeira",
+  "name": "Engomadeira",
+  "center": [
+   -38.456658,
+   -12.949005
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "beiru-tancredo-neves",
+  "name": "Beiru/Tancredo Neves",
+  "center": [
+   -38.448822,
+   -12.94585
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "arenoso",
+  "name": "Arenoso",
+  "center": [
+   -38.441304,
+   -12.947565
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "cabula-vi",
+  "name": "Cabula VI",
+  "center": [
+   -38.43824,
+   -12.95499
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "calabar",
+  "name": "Calabar",
+  "center": [
+   -38.515145,
+   -13.003
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "lobato",
+  "name": "Lobato",
+  "center": [
+   -38.477268,
+   -12.917965
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "ribeira",
+  "name": "Ribeira",
+  "center": [
+   -38.496927,
+   -12.916455
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "massaranduba",
+  "name": "Massaranduba",
+  "center": [
+   -38.500918,
+   -12.926505
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "santa-luzia",
+  "name": "Santa Luzia",
+  "center": [
+   -38.488912,
+   -12.93181
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "bonfim",
+  "name": "Bonfim",
+  "center": [
+   -38.508195,
+   -12.928485
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "mangueira",
+  "name": "Mangueira",
+  "center": [
+   -38.499338,
+   -12.92361
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "campinas-de-piraja",
+  "name": "Campinas de Pirajá",
+  "center": [
+   -38.46885,
+   -12.91977
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "marechal-rondon",
+  "name": "Marechal Rondon",
+  "center": [
+   -38.469125,
+   -12.91317
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "alto-do-cabrito",
+  "name": "Alto do Cabrito",
+  "center": [
+   -38.475405,
+   -12.91
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "sao-goncalo",
+  "name": "São Gonçalo",
+  "center": [
+   -38.466898,
+   -12.949555
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "resgate",
+  "name": "Resgate",
+  "center": [
+   -38.463647,
+   -12.961745
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "saramandaia",
+  "name": "Saramandaia",
+  "center": [
+   -38.468976,
+   -12.97423
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "narandiba",
+  "name": "Narandiba",
+  "center": [
+   -38.43638,
+   -12.959875
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "saboeiro",
+  "name": "Saboeiro",
+  "center": [
+   -38.446795,
+   -12.963165
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "doron",
+  "name": "Doron",
+  "center": [
+   -38.442744,
+   -12.95972
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "moradas-da-lagoa",
+  "name": "Moradas da Lagoa",
+  "center": [
+   -38.452421,
+   -12.85151
+  ],
+  "regiao": "Valéria"
+ },
+ {
+  "id": "vila-laura",
+  "name": "Vila Laura",
+  "center": [
+   -38.487764,
+   -12.97016
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "luiz-anselmo",
+  "name": "Luiz Anselmo",
+  "center": [
+   -38.484273,
+   -12.97467
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "matatu",
+  "name": "Matatu",
+  "center": [
+   -38.493155,
+   -12.97411
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "santo-agostinho",
+  "name": "Santo Agostinho",
+  "center": [
+   -38.497969,
+   -12.97449
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "engenho-velho-de-brotas",
+  "name": "Engenho Velho de Brotas",
+  "center": [
+   -38.502313,
+   -12.988065
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "acupe",
+  "name": "Acupe",
+  "center": [
+   -38.492833,
+   -12.993
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "praia-grande",
+  "name": "Praia Grande",
+  "center": [
+   -38.476189,
+   -12.874175
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "cabula",
+  "name": "Cabula",
+  "center": [
+   -38.47165,
+   -12.96188
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "pernambues",
+  "name": "Pernambués",
+  "center": [
+   -38.463881,
+   -12.971605
+  ],
+  "regiao": "Cabula / Tancredo Neves"
+ },
+ {
+  "id": "alto-do-coqueirinho",
+  "name": "Alto do Coqueirinho",
+  "center": [
+   -38.372586,
+   -12.940185
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "itapua",
+  "name": "Itapuã",
+  "center": [
+   -38.357284,
+   -12.939075
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "mussurunga",
+  "name": "Mussurunga",
+  "center": [
+   -38.375569,
+   -12.916605
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "sao-cristovao",
+  "name": "São Cristóvão",
+  "center": [
+   -38.354228,
+   -12.911475
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "vale-dos-lagos",
+  "name": "Vale dos Lagos",
+  "center": [
+   -38.419937,
+   -12.93305
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "jardim-das-margaridas",
+  "name": "Jardim das Margaridas",
+  "center": [
+   -38.360481,
+   -12.895825
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "trobogy",
+  "name": "Trobogy",
+  "center": [
+   -38.394502,
+   -12.928455
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "nova-brasilia",
+  "name": "Nova Brasília",
+  "center": [
+   -38.401014,
+   -12.92002
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "canabrava",
+  "name": "Canabrava",
+  "center": [
+   -38.422387,
+   -12.927715
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "jardim-nova-esperanca",
+  "name": "Jardim Nova Esperança",
+  "center": [
+   -38.419448,
+   -12.912095
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "novo-marotinho",
+  "name": "Novo Marotinho",
+  "center": [
+   -38.425479,
+   -12.916665
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "sete-de-abril",
+  "name": "Sete de Abril",
+  "center": [
+   -38.433396,
+   -12.91485
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "castelo-branco",
+  "name": "Castelo Branco",
+  "center": [
+   -38.432127,
+   -12.90413
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "vila-canaria",
+  "name": "Vila Canária",
+  "center": [
+   -38.441932,
+   -12.910865
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "jardim-cajazeiras",
+  "name": "Jardim Cajazeiras",
+  "center": [
+   -38.450379,
+   -12.917495
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "pau-da-lima",
+  "name": "Pau da Lima",
+  "center": [
+   -38.438532,
+   -12.920135
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "fazenda-grande-ii",
+  "name": "Fazenda Grande II",
+  "center": [
+   -38.398285,
+   -12.896955
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "sao-marcos",
+  "name": "São Marcos",
+  "center": [
+   -38.438253,
+   -12.925675
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "sao-rafael",
+  "name": "São Rafael",
+  "center": [
+   -38.429635,
+   -12.932665
+  ],
+  "regiao": "Pau da Lima"
+ },
+ {
+  "id": "baixa-de-quintas",
+  "name": "Baixa de Quintas",
+  "center": [
+   -38.491766,
+   -12.96344
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "caixa-d-agua",
+  "name": "Caixa D´Água",
+  "center": [
+   -38.49343,
+   -12.95829
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "liberdade",
+  "name": "Liberdade",
+  "center": [
+   -38.493705,
+   -12.94705
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "pero-vaz",
+  "name": "Pero Vaz",
+  "center": [
+   -38.489219,
+   -12.952855
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "curuzu",
+  "name": "Curuzu",
+  "center": [
+   -38.485823,
+   -12.945465
+  ],
+  "regiao": "Liberdade / São Caetano"
+ },
+ {
+  "id": "cajazeiras-ii",
+  "name": "Cajazeiras II",
+  "center": [
+   -38.420356,
+   -12.88815
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "cajazeiras-vii",
+  "name": "Cajazeiras VII",
+  "center": [
+   -38.427411,
+   -12.889425
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "roma",
+  "name": "Roma",
+  "center": [
+   -38.503454,
+   -12.935225
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "boa-viagem",
+  "name": "Boa Viagem",
+  "center": [
+   -38.510875,
+   -12.93299
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "uruguai",
+  "name": "Uruguai",
+  "center": [
+   -38.494241,
+   -12.934395
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "cajazeiras-vi",
+  "name": "Cajazeiras VI",
+  "center": [
+   -38.428742,
+   -12.89512
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "cajazeiras-iv",
+  "name": "Cajazeiras IV",
+  "center": [
+   -38.424564,
+   -12.89709
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "cajazeiras-v",
+  "name": "Cajazeiras V",
+  "center": [
+   -38.41858,
+   -12.893845
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "fazenda-grande-i",
+  "name": "Fazenda Grande I",
+  "center": [
+   -38.404227,
+   -12.89115
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "caminho-de-areia",
+  "name": "Caminho de Areia",
+  "center": [
+   -38.504469,
+   -12.930765
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "monte-serrat",
+  "name": "Monte Serrat",
+  "center": [
+   -38.512694,
+   -12.92656
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "itacaranha",
+  "name": "Itacaranha",
+  "center": [
+   -38.478764,
+   -12.88807
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "alto-da-terezinha",
+  "name": "Alto da Terezinha",
+  "center": [
+   -38.477278,
+   -12.88005
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "vila-ruy-barbosa-jardim-cruzeiro",
+  "name": "Vila Ruy Barbosa\\Jardim Cruzeiro",
+  "center": [
+   -38.499129,
+   -12.93226
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "amaralina",
+  "name": "Amaralina",
+  "center": [
+   -38.472615,
+   -13.013215
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "rio-vermelho",
+  "name": "Rio Vermelho",
+  "center": [
+   -38.490944,
+   -13.00928
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "sao-tome",
+  "name": "São Tomé",
+  "center": [
+   -38.489518,
+   -12.809925
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "paripe",
+  "name": "Paripe",
+  "center": [
+   -38.46751,
+   -12.8358
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "valeria",
+  "name": "Valéria",
+  "center": [
+   -38.436746,
+   -12.864795
+  ],
+  "regiao": "Valéria"
+ },
+ {
+  "id": "palestina",
+  "name": "Palestina",
+  "center": [
+   -38.420295,
+   -12.86358
+  ],
+  "regiao": "Valéria"
+ },
+ {
+  "id": "cajazeiras-xi",
+  "name": "Cajazeiras XI",
+  "center": [
+   -38.399257,
+   -12.8832
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "cassange",
+  "name": "Cassange",
+  "center": [
+   -38.382463,
+   -12.87747
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "itinga",
+  "name": "Itinga",
+  "center": [
+   -38.359706,
+   -12.881495
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "nova-esperanca",
+  "name": "Nova Esperança",
+  "center": [
+   -38.377131,
+   -12.847485
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "stella-maris",
+  "name": "Stella Maris",
+  "center": [
+   -38.319917,
+   -12.927405
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "pituacu",
+  "name": "Pituaçu",
+  "center": [
+   -38.417167,
+   -12.95908
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "boca-do-rio",
+  "name": "Boca do Rio",
+  "center": [
+   -38.426357,
+   -12.974415
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "aeroporto",
+  "name": "Aeroporto",
+  "center": [
+   -38.331845,
+   -12.915965
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "piata",
+  "name": "Piatã",
+  "center": [
+   -38.385386,
+   -12.944135
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "fazenda-coutos",
+  "name": "Fazenda Coutos",
+  "center": [
+   -38.460435,
+   -12.846735
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "nova-constituinte",
+  "name": "Nova Constituinte",
+  "center": [
+   -38.463517,
+   -12.861325
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "ilha-de-mare",
+  "name": "Ilha de Maré",
+  "center": [
+   -38.525556,
+   -12.770325
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "ilha-dos-frades-ilha-de-santo-antonio",
+  "name": "Ilha dos Frades/Ilha de Santo Antônio",
+  "center": [
+   -38.635231,
+   -12.786235
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "ilha-de-bom-jesus-dos-passos",
+  "name": "Ilha de Bom Jesus dos Passos",
+  "center": [
+   -38.64131,
+   -12.76061
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "bairro-da-paz",
+  "name": "Bairro da Paz",
+  "center": [
+   -38.375992,
+   -12.93201
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "jardim-armacao",
+  "name": "Jardim Armação",
+  "center": [
+   -38.439624,
+   -12.987805
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "costa-azul",
+  "name": "Costa Azul",
+  "center": [
+   -38.446472,
+   -12.990355
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "pituba",
+  "name": "Pituba",
+  "center": [
+   -38.463216,
+   -12.997825
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "areia-branca",
+  "name": "Areia Branca",
+  "center": [
+   -38.356981,
+   -12.84937
+  ],
+  "regiao": "Itapuã / Ipitanga"
+ },
+ {
+  "id": "cajazeiras-x",
+  "name": "Cajazeiras X",
+  "center": [
+   -38.411746,
+   -12.8933
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "cajazeiras-viii",
+  "name": "Cajazeiras VIII",
+  "center": [
+   -38.415877,
+   -12.902025
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "jaguaripe-i",
+  "name": "Jaguaripe I",
+  "center": [
+   -38.406523,
+   -12.90937
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "fazenda-grande-iv",
+  "name": "Fazenda Grande IV",
+  "center": [
+   -38.39392,
+   -12.91014
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "fazenda-grande-iii",
+  "name": "Fazenda Grande III",
+  "center": [
+   -38.395159,
+   -12.90476
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "boca-da-mata",
+  "name": "Boca da Mata",
+  "center": [
+   -38.389207,
+   -12.898515
+  ],
+  "regiao": "Cajazeiras"
+ },
+ {
+  "id": "sao-joao-do-cabrito",
+  "name": "São João do Cabrito",
+  "center": [
+   -38.474978,
+   -12.901515
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "calcada",
+  "name": "Calçada",
+  "center": [
+   -38.49659,
+   -12.94301
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "mares",
+  "name": "Mares",
+  "center": [
+   -38.502234,
+   -12.94057
+  ],
+  "regiao": "Cidade Baixa"
+ },
+ {
+  "id": "graca",
+  "name": "Graça",
+  "center": [
+   -38.522263,
+   -12.99965
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "ondina",
+  "name": "Ondina",
+  "center": [
+   -38.507209,
+   -13.004965
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "plataforma",
+  "name": "Plataforma",
+  "center": [
+   -38.486655,
+   -12.89692
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "piraja",
+  "name": "Pirajá",
+  "center": [
+   -38.456708,
+   -12.88804
+  ],
+  "regiao": "Valéria"
+ },
+ {
+  "id": "rio-sena",
+  "name": "Rio Sena",
+  "center": [
+   -38.469172,
+   -12.880675
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "chame-chame",
+  "name": "Chame-Chame",
+  "center": [
+   -38.520764,
+   -13.0041
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "periperi",
+  "name": "Periperi",
+  "center": [
+   -38.472895,
+   -12.86653
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "dois-de-julho",
+  "name": "Dois de Julho",
+  "center": [
+   -38.517034,
+   -12.980905
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "horto-florestal",
+  "name": "Horto Florestal",
+  "center": [
+   -38.487516,
+   -13.00093
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "ilha-amarela",
+  "name": "Ilha Amarela",
+  "center": [
+   -38.471976,
+   -12.89083
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "mirante-de-periperi",
+  "name": "Mirante de Periperi",
+  "center": [
+   -38.466537,
+   -12.873085
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "vista-alegre",
+  "name": "Vista Alegre",
+  "center": [
+   -38.460061,
+   -12.853415
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "barra",
+  "name": "Barra",
+  "center": [
+   -38.528729,
+   -13.004175
+  ],
+  "regiao": "Barra / Pituba"
+ },
+ {
+  "id": "brotas",
+  "name": "Brotas",
+  "center": [
+   -38.481954,
+   -12.98638
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "colinas-de-periperi",
+  "name": "Colinas de Periperi",
+  "center": [
+   -38.462169,
+   -12.870805
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ },
+ {
+  "id": "candeal",
+  "name": "Candeal",
+  "center": [
+   -38.480865,
+   -12.995015
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "centro",
+  "name": "Centro",
+  "center": [
+   -38.51634,
+   -12.984115
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "centro-historico",
+  "name": "Centro Histórico",
+  "center": [
+   -38.510025,
+   -12.9735
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "comercio",
+  "name": "Comércio",
+  "center": [
+   -38.507295,
+   -12.96469
+  ],
+  "regiao": "Centro / Brotas"
+ },
+ {
+  "id": "coutos",
+  "name": "Coutos",
+  "center": [
+   -38.469592,
+   -12.853145
+  ],
+  "regiao": "Subúrbio / Ilhas"
+ }
+]
