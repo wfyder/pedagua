@@ -7,15 +7,17 @@ export const introductions = ['Pelo cenário simulado,', 'Na nossa simulação,'
 export const parseIntroduction = (value: unknown) => introductions.find(option => option === value)
 
 const spoken = (text: string) => normalize(text).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
-// Formas que aparecem na transcrição de “da Ondina”.
-const spokenAliases: Record<string, string[]> = { ondina: ['dandina', 'da andina', 'daondina'] }
+// Variantes observadas na transcrição do nome Ondina.
+const spokenAliases: Record<string, string[]> = { ondina: ['andina', 'dandina', 'da andina', 'daondina'] }
 const districtNames = catalog.bairros.flatMap(district =>
   [...district.name.split(/[\/\\]/), ...(spokenAliases[district.id] ?? [])]
     .map(name => ({ district, name: spoken(name) }))
 ).sort((a, b) => b.name.length - a.name.length)
 
 function mentionedDistricts(query: string): District[] {
-  let remaining = ` ${query} `
+  // “Um dino” também pode ser literal. Só o interprete como bairro em uma consulta.
+  const placeQuery = query.replace(/(\b(?:sobre|em|bairro|nivel de) )um dino$/, '$1ondina')
+  let remaining = ` ${placeQuery} `
   const matches = new Map<string, { district: District; index: number }>()
   for (const { district, name } of districtNames) {
     const index = remaining.indexOf(` ${name} `)
