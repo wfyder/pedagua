@@ -38,7 +38,7 @@ export async function handleRequest(req: Request): Promise<Response> {
       return json(await createVoiceSession())
     }
     const input = await payload(req, questionSchema)
-    const answer = assistantReply(input.pergunta, lookup(input.bairro))
+    const answer = assistantReply(input.pergunta, lookup(input.bairro), input.contexto)
     const abertura = answer.resposta.startsWith(introductions[0]) ? await generateIntroduction() : undefined
     if (abertura) answer.resposta = answer.resposta.replace(introductions[0], abertura)
     return json(answerSchema.parse({ ...answer, abertura }))

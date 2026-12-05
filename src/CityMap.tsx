@@ -4,7 +4,7 @@ import type { StyleSpecification } from 'maplibre-gl'
 import { Layers, LocateFixed, MapPin, Minus, Plus } from 'lucide-react'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
-import { districtExample, scenarios } from './district-examples'
+import { districtExample, scenarios } from '../shared/district-examples'
 import { DistrictDrawing } from './DistrictDrawing'
 import { rainfall } from '../shared/monitor'
 import { mapLegend } from './services'

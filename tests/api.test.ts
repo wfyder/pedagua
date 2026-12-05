@@ -66,6 +66,25 @@ test('pergunta usa o bairro falado e os dados do servidor', async () => {
   assert.ok((await ask('Devo evacuar?')).resposta.includes('199'))
   assert.ok((await ask('Quanto choveu em Recife?')).resposta.includes('Não encontrei'))
 })
+test('retoma assunto e compara bairros sem perder o contexto', async () => {
+  const ask = async (pergunta: string, bairro = 'bom-jua', contexto?: ReturnType<typeof answerSchema.parse>['contexto']) =>
+    answerSchema.parse(await (await post('assistente', JSON.stringify({ bairro, pergunta, contexto }))).json())
+
+  const ondina = await ask('Qual o nível em Ondina?')
+  const valeria = await ask('E em Valéria?', ondina.bairro, ondina.contexto)
+  assert.match(valeria.resposta, /Valéria está no nível/)
+  assert.deepEqual(valeria.contexto, { assunto: 'nivel', bairro_anterior: 'ondina' })
+  const both = await ask('Qual dos dois teve menos chuva?', valeria.bairro, valeria.contexto)
+  assert.match(both.resposta, /Valéria teve.*Ondina teve.*Ondina teve o menor acumulado/)
+  assert.equal(both.bairro, 'valeria')
+  const explicit = await ask('Compare a chuva em Ondina e Pirajá.')
+  assert.match(explicit.resposta, /Ondina teve.*Pirajá teve.*Pirajá teve o maior acumulado/)
+  const example = await ask('O que aconteceu por aqui?', valeria.bairro, valeria.contexto)
+  const other = await ask('E em Pituba?', example.bairro, example.contexto)
+  assert.match(other.resposta, /exemplo fictício em Pituba/)
+  assert.match((await ask('Tá chovendo agora em Ondina?')).resposta, /boletim meteorológico oficial/)
+})
+
 test('erros HTTP são tipados e usam códigos apropriados', async () => {
   for (const [response, status] of [
     [await get('bairros/inexistente/monitoramento'), 404], [await get('bairros/teste/extra'), 404],

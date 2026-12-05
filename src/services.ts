@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { answerSchema, catalogSchema, errorSchema, occurrencesSchema, secretSchema } from '../shared/contracts'
-import type { District } from '../shared/contracts'
+import type { ConversationContext, District } from '../shared/contracts'
 
 // Cópia gerada pelo servidor durante o build, disponível também sem rede.
 declare const __SIMULATED_CATALOG__: z.infer<typeof catalogSchema>
@@ -31,7 +31,7 @@ async function api<T>(path: string, schema: z.ZodType<T>, body?: unknown, signal
 }
 
 export const loadDistricts = () => api('/api/bairros', catalogSchema)
-export const ask = (pergunta: string, bairro: string, signal?: AbortSignal) => api('/api/assistente', answerSchema, { pergunta, bairro }, signal)
+export const ask = (pergunta: string, bairro: string, signal?: AbortSignal, contexto?: ConversationContext) => api('/api/assistente', answerSchema, { pergunta, bairro, contexto }, signal)
 export const openVoiceSession = (bairro: District['id'], signal: AbortSignal) => api('/api/voz/sessao', secretSchema, { bairro }, signal)
 
 export const loadOccurrences = (id: string, signal: AbortSignal) => api('/api/bairros/' + encodeURIComponent(id) + '/ocorrencias', occurrencesSchema, undefined, signal)

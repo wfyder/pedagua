@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { MapPin, Mic, Send, Square, Volume2 } from 'lucide-react'
-import type { District } from '../shared/contracts'
+import type { AssistantAnswer, ConversationContext, District } from '../shared/contracts'
 import { Dialog } from './Dialog'
-import { ask } from './services'
+import { ask, localCatalog } from './services'
 import { GrokVoice } from './grok-voice'
 import type { Phase } from './grok-voice'
 import { useVoice } from './voice'
@@ -17,7 +17,8 @@ export function Assistant({ close, district }: { close: () => void; district: Di
   const reading = useVoice()
   const session = useRef<GrokVoice | null>(null)
   const request = useRef<AbortController | null>(null)
-  const context = useRef(district.id)
+  const context = useRef<ConversationContext | undefined>(undefined)
+  const [activeDistrict, setActiveDistrict] = useState(district.id)
   const [phase, setPhase] = useState<Phase | null>(null)
   const [notice, setNotice] = useState('')
   const [question, setQuestion] = useState('')
@@ -34,9 +35,10 @@ export function Assistant({ close, district }: { close: () => void; district: Di
     request.current?.abort()
   }, [])
 
-  function addAnswer(question: string, answer: string, bairro: string) {
-    context.current = bairro
-    setMessages(previous => [...previous, { question, answer }])
+  function addAnswer(question: string, data: AssistantAnswer) {
+    context.current = data.contexto
+    setActiveDistrict(data.bairro)
+    setMessages(previous => [...previous, { question, answer: data.resposta }])
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -55,8 +57,8 @@ export function Assistant({ close, district }: { close: () => void; district: Di
     request.current = controller
     setPending(true)
     try {
-      const data = await ask(text, context.current, controller.signal)
-      if (!controller.signal.aborted) { addAnswer(text, data.resposta, data.bairro); setQuestion('') }
+      const data = await ask(text, activeDistrict, controller.signal, context.current)
+      if (!controller.signal.aborted) { addAnswer(text, data); setQuestion('') }
     } catch (error) { if (!controller.signal.aborted) setNotice(error instanceof Error ? error.message : 'Falha ao consultar a simulação.') }
     finally { request.current = null; if (!controller.signal.aborted) setPending(false) }
   }
@@ -67,7 +69,7 @@ export function Assistant({ close, district }: { close: () => void; district: Di
     reading.stopSpeaking()
     setPlaying(null)
     setNotice('')
-    const call = new GrokVoice(context.current, {
+    const call = new GrokVoice(activeDistrict, context.current, {
       onPhase: setPhase, onExchange: addAnswer,
       onEnd(message) {
         if (session.current !== call) return
@@ -80,10 +82,10 @@ export function Assistant({ close, district }: { close: () => void; district: Di
     void call.start()
   }
 
-  const suggestions = ['Quanto choveu por aqui?', 'Qual é o nível de atenção?', 'Como vejo no mapa?']
+  const suggestions = ['Quanto choveu por aqui?', 'Qual é o nível de atenção?', 'O que aparece nas ocorrências?']
 
   return <Dialog title="Assistente Pé d’água" close={close} className="assistant-dialog">
-    <div className="assistant-context"><MapPin size={16} aria-hidden="true" /><strong>{district.name}</strong><span>·</span><span>Dados simulados</span></div>
+    <div className="assistant-context"><MapPin size={16} aria-hidden="true" /><strong>{localCatalog.bairros.find(item => item.id === activeDistrict)?.name ?? district.name}</strong><span>·</span><span>Dados simulados</span></div>
     <div className="conversation" role="log" aria-label="Conversa">
       {messages.length === 0 && <div className="assistant-welcome">
         <p><strong>Oi! Em que posso ajudar?</strong></p>

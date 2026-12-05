@@ -1,11 +1,12 @@
 import { z } from 'zod'
 import { ask, openVoiceSession } from './services'
+import type { AssistantAnswer, ConversationContext } from '../shared/contracts'
 import { ApprovedAudio } from './approved-audio'
 
 export type Phase = 'connecting' | 'listening' | 'processing' | 'speaking'
 type Callbacks = {
   onPhase: (phase: Phase) => void
-  onExchange: (question: string, answer: string, district: string) => void
+  onExchange: (question: string, answer: AssistantAnswer) => void
   onEnd: (message: string) => void
 }
 const rate = 24000
@@ -17,7 +18,7 @@ const eventSchema = z.object({ type: z.string(), transcript: z.string().optional
   })).optional() }).optional() })
 const instructions = 'Leia o texto da aplicação em português do Brasil, com ritmo natural, pausas breves e tom calmo e acolhedor. Reproduza o texto fornecido integralmente.'
 const config = {
-  instructions, voice: 'eve', turn_detection: null,
+  instructions, voice: 'liora', turn_detection: null,
   audio: { input: { format: { type: 'audio/pcm', rate }, transcription: { model: 'grok-transcribe', language_hint: 'pt-BR' } },
     output: { format: { type: 'audio/pcm', rate } } },
 }
@@ -39,10 +40,12 @@ export class GrokVoice {
   private configured = false
   private approved?: ApprovedAudio
   private committedId?: string
+  private context?: ConversationContext
   private endAfterPlayback = false
 
-  constructor(district: string, callbacks: Callbacks) {
+  constructor(district: string, context: ConversationContext | undefined, callbacks: Callbacks) {
     this.district = district
+    this.context = context
     this.callbacks = callbacks
   }
 
@@ -151,11 +154,12 @@ export class GrokVoice {
         this.committedId = undefined
         const question = e.transcript?.trim()
         if (!question || question.length > 300) throw new Error('Não consegui identificar uma pergunta de até 300 caracteres. Tente novamente ou digite.')
-        const answer = await ask(question, this.district, this.abort.signal)
+        const answer = await ask(question, this.district, this.abort.signal, this.context)
         if (this.abort.signal.aborted) return
         this.district = answer.bairro
         this.endAfterPlayback = answer.finalizar === true
-        this.callbacks.onExchange(question, answer.resposta, answer.bairro)
+        this.context = answer.contexto
+        this.callbacks.onExchange(question, answer)
         this.approved = new ApprovedAudio(answer.resposta)
         this.playbackEnd = this.audio!.currentTime
         this.enter('speaking', 20000)

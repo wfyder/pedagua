@@ -33,7 +33,7 @@ A consulta é pública e dispensa cadastro. O catálogo alimenta o seletor, o ma
 | GET | `/api/bairros/:id` | Bairro com identificador, nome, centro e monitoramento. |
 | GET | `/api/bairros/:id/monitoramento` | Chuva em mm, janela, fonte, atualização, nível, cor, orientação e indicadores de simulação. |
 | GET | `/api/bairros/:id/ocorrencias` | Lista de ocorrências simuladas. A base do MVP não contém registros de ocorrências. |
-| POST | `/api/assistente` | JSON com `bairro` e `pergunta` de 1 a 300 caracteres. Retorna `modo`, `bairro` consultado e `resposta`. |
+| POST | `/api/assistente` | JSON com `bairro` e `pergunta` de 1 a 300 caracteres. Retorna `modo`, `bairro` consultado, `resposta` e `contexto`. Envie o contexto de volta para retomar o assunto e comparar os dois últimos bairros. |
 | POST | `/api/voz/sessao` | JSON com `bairro`. Retorna apenas o token efêmero em `value` e o instante de expiração em `expires_at`. |
 
 Os POSTs aceitam `application/json`. Falhas retornam `{ "erro": "…" }`. Um identificador desconhecido retorna 404. Uma entrada inválida retorna 400, uma requisição longa retorna 413 e um método incorreto retorna 405. A criação de sessão informa indisponibilidade, timeout ou limite da xAI. O endpoint permite cinco tentativas de abertura de sessão por minuto por IP em cada instância do servidor. O cliente pode abrir uma nova sessão e manter a conversa em texto.
