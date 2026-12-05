@@ -80,7 +80,7 @@ export function Assistant({ close, district }: { close: () => void; district: Di
     void call.start()
   }
 
-  const suggestions = ['Quanto choveu por aqui?', 'Qual é o nível de atenção?', 'De onde vêm os dados?']
+  const suggestions = ['Quanto choveu por aqui?', 'Qual é o nível de atenção?', 'Como vejo no mapa?']
 
   return <Dialog title="Assistente Pé d’água" close={close} className="assistant-dialog">
     <div className="assistant-context"><MapPin size={16} aria-hidden="true" /><strong>{district.name}</strong><span>·</span><span>Dados simulados</span></div>

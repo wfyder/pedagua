@@ -17,19 +17,26 @@ export function assistantReply(question: string, district: District) {
     resposta = `Oi! Posso te ajudar a entender a chuva simulada em ${target.name}. O que você quer saber?`
   } else if (/^(?:muito )?(?:obrigad[oa]|valeu|agradeco)(?: pela ajuda)?$/.test(query)) {
     resposta = 'De nada! Se quiser consultar outro bairro, pode me dizer o nome.'
-  } else if (/^(?:e )?(?:a )?(?:fonte|de onde vem os dados|de onde vieram os dados|esses dados sao reais|os dados sao reais)$/.test(query)) {
-    resposta = `Os números de ${target.name} vêm da simulação do Pé d’água. A base de demonstração é a ${m.fonte} e o cenário usa um acumulado de ${m.periodo_horas} horas.`
+  } else if (/\b(?:nao (?:to|estou) vendo|nao (?:vejo|achei|encontrei|apareceu)|cade|onde (?:fica|vejo|aparece)|como (?:vejo|acho|encontro) no mapa)\b/.test(query)) {
+    resposta = `Quer achar ${target.name} no mapa? Busque pelo nome e escolha a camada Chuva simulada. O acumulado aparece no cartão do bairro.`
+  } else if (/^(?:e )?(?:qual (?:e )?)?(?:a )?(?:fonte|de onde vem os dados|de onde vieram os dados|esses dados sao reais|os dados sao reais)$/.test(query)) {
+    resposta = `A chuva que aparece em ${target.name} é ilustrativa. O número representa o total de ${m.periodo_horas} horas no nosso cenário.`
   } else if (!named && /\b(?:em|no bairro|na regiao)\s+(?!meu bairro\b|salvador\b|areas?\b|caso\b)[a-z ]+$/.test(query)) {
     resposta = 'Não encontrei esse local na lista. Pode me dizer o nome de um bairro de Salvador?'
   } else if (/\b(ocorrencias?|incidentes?)\b/.test(query) && !occurrences(target.id).ocorrencias.length) {
     resposta = `Você pode ver um exemplo fictício de ${target.name} na camada Ocorrências simuladas do mapa. A base do assistente não fornece registros oficiais. ${safety}`
   } else if (named || /\b(chuva|choveu|alagamento|deslizamento|risco|tempo|situacao|nivel|alerta|bairro|acumulado|dados|fonte|periodo|janela|orientacao|seguro|segura|horas)\b/.test(query)) {
-    const facts = m.nivel === 'desconhecido'
-      ? `o cartão de ${target.name} está sem valor de chuva.`
-      : `${target.name} tem ${rainfall(m)} de chuva em ${m.periodo_horas} horas. Na escala ilustrativa, isso dá nível de ${m.rotulo.toLowerCase()}.`
-    resposta = `${introductions[0]} ${facts} ${m.orientacao} Fonte: ${m.fonte}.`
+    if (m.nivel === 'desconhecido') {
+      resposta = `O cartão de ${target.name} está sem valor de chuva nessa simulação.`
+    } else if (/\bonde\b.*\b(?:chove|chovendo|choveu)\b/.test(query)) {
+      resposta = `Em ${target.name}, o mapa mostra ${rainfall(m)} de chuva simulada em ${m.periodo_horas} horas para o bairro inteiro. Para uma rua específica, a simulação não tem esse detalhe.`
+    } else if (/\b(nivel|alerta|risco|segur[oa]|orientacao)\b/.test(query)) {
+      resposta = `Na simulação, ${target.name} está no nível de ${m.rotulo.toLowerCase()}, com ${rainfall(m)} em ${m.periodo_horas} horas. ${m.orientacao}`
+    } else {
+      resposta = `Em ${target.name}, foram ${rainfall(m)} em ${m.periodo_horas} horas na simulação.`
+    }
   } else {
-    resposta = `Posso te ajudar com a chuva, os níveis da simulação e a fonte dos dados. Quer saber quanto choveu em ${target.name}?`
+    resposta = 'Você quer localizar o bairro no mapa, entender o nível de atenção ou consultar outro lugar?'
   }
   return { modo: 'simulado' as const, bairro: target.id, resposta }
 }
