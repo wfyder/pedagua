@@ -77,7 +77,7 @@ export default function App() {
     <a className="skip" href="#conteudo">Pular para o conteúdo</a>
     <header className="site-header">
       <div className="shell header-inner">
-        <div className="brand"><span className="brand-icon"><span className="brand-image"><img src="/logo-pedagua-nova.jpg" alt="" width={46} height={46} /></span></span><div><strong>Pé d’água</strong><small>Monitoramento climático · Salvador, BA</small></div></div>
+        <div className="brand"><span className="brand-icon"><span className="brand-image"><img src="/logo-pedagua-clara.jpg" alt="" width={46} height={46} /></span></span><div><strong>Pé d’água</strong><small>Monitoramento climático · Salvador, BA</small></div></div>
         <div className="access-tools" role="group" aria-label="Acessibilidade">
           <button type="button" className="icon-button" aria-label={voice.speaking ? 'Parar leitura' : 'Ouvir resumo da página'} title={voice.speaking ? 'Parar leitura' : 'Ouvir resumo da página'} onClick={() => voice.speak(`Pé d’água. Consulte um bairro pelo campo de busca ou pela lista de bairros. ${spokenDistrict} Use Perguntar ao assistente para conversar por texto ou voz.`)}>{voice.speaking ? <AudioLines size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}</button>
           <button className="icon-button font-normal" aria-label="Fonte normal" aria-pressed={!large} onClick={() => setLarge(false)}>A</button>
