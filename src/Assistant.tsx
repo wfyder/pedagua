@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { MapPin, Mic, Send, Square, Volume2 } from 'lucide-react'
+import { ArrowUpRight, CloudRain, MapPin, MessageCircle, Mic, Send, ShieldCheck, Square, Volume2 } from 'lucide-react'
 import type { AssistantAnswer, ConversationContext, District } from '../shared/contracts'
 import { Dialog } from './Dialog'
 import { ask, localCatalog } from './services'
@@ -25,9 +25,12 @@ export function Assistant({ close, district }: { close: () => void; district: Di
   const [playing, setPlaying] = useState<number | null>(null)
   const [messages, setMessages] = useState<{ question: string; answer: string }[]>([])
   const [pending, setPending] = useState(false)
-  const tail = useRef<HTMLDivElement>(null)
+  const conversation = useRef<HTMLDivElement>(null)
 
-  useEffect(() => { tail.current?.scrollIntoView({ block: 'nearest' }) }, [messages, pending])
+  useEffect(() => {
+    const log = conversation.current
+    if (log) log.scrollTop = log.scrollHeight
+  }, [messages, pending])
   useEffect(() => () => {
     const active = session.current
     session.current = null
@@ -82,16 +85,20 @@ export function Assistant({ close, district }: { close: () => void; district: Di
     void call.start()
   }
 
-  const suggestions = ['Quanto choveu por aqui?', 'Qual é o nível de atenção?', 'O que aparece nas ocorrências?']
+  const suggestions = [
+    { text: 'Quanto choveu por aqui?', Icon: CloudRain },
+    { text: 'Qual é o nível de atenção?', Icon: ShieldCheck },
+    { text: 'O que aparece nas ocorrências?', Icon: MapPin },
+  ]
 
   return <Dialog title="Assistente Pé d’água" close={close} className="assistant-dialog">
-    <div className="assistant-context"><MapPin size={16} aria-hidden="true" /><strong>{localCatalog.bairros.find(item => item.id === activeDistrict)?.name ?? district.name}</strong><span>·</span><span>Dados ilustrativos</span></div>
-    <div className="conversation" role="log" aria-label="Conversa">
+    <div className="assistant-context"><MapPin size={16} aria-hidden="true" /><strong>{localCatalog.bairros.find(item => item.id === activeDistrict)?.name ?? district.name}</strong><span className="assistant-simulation">Simulação</span></div>
+    <div className="conversation" ref={conversation} role="log" aria-label="Conversa">
       {messages.length === 0 && <div className="assistant-welcome">
-        <p><strong>Oi! Em que posso ajudar?</strong></p>
-        <p>Posso explicar a chuva e o nível de atenção no seu bairro.</p>
+        <span className="assistant-welcome-icon" aria-hidden="true"><MessageCircle size={25} /></span><h3>Como posso ajudar?</h3>
+        <p>Consulte a chuva, o nível de atenção e as ocorrências simuladas no seu bairro.</p>
         <div className="assistant-suggestions" aria-label="Sugestões de perguntas">
-          {suggestions.map(text => <button key={text} type="button" className="chip" disabled={pending || phase !== null} onClick={() => { setQuestion(text); void sendQuestion(text) }}>{text}</button>)}
+          {suggestions.map(({ text, Icon }) => <button key={text} type="button" className="assistant-suggestion" disabled={pending || phase !== null} onClick={() => { setQuestion(text); void sendQuestion(text) }}><Icon size={17} aria-hidden="true" /><span>{text}</span><ArrowUpRight size={16} aria-hidden="true" /></button>)}
         </div>
       </div>}
       {messages.map((message, index) => {
@@ -109,20 +116,19 @@ export function Assistant({ close, district }: { close: () => void; district: Di
           </div>
         </div>
       })}
-      <div ref={tail} />
     </div>
     <footer className="assistant-composer">
       <form className="assistant-form" onSubmit={submit}>
         <label className="sr-only" htmlFor="question">Sua pergunta</label>
         <input id="question" value={question} disabled={pending} onChange={event => setQuestion(event.target.value)} maxLength={300} placeholder="Digite sua pergunta" />
-        <button className="button primary" aria-label="Enviar pergunta" disabled={pending || !question.trim()}><Send size={19} aria-hidden="true" /></button>
+        <button className="button primary" aria-label="Enviar pergunta" disabled={pending || !question.trim()}><Send size={17} aria-hidden="true" /><span>Enviar</span></button>
       </form>
       <div className="assistant-voice">
-        <button type="button" className="button outline" disabled={pending} aria-pressed={phase !== null} onClick={toggleCall}>
+        <button type="button" className="button outline" disabled={pending} aria-pressed={phase !== null} aria-describedby="assistant-microphone-note" onClick={toggleCall}>
           {phase ? <Square size={16} aria-hidden="true" /> : <Mic size={17} aria-hidden="true" />}{phase ? 'Encerrar voz' : 'Conversar por voz'}
         </button>
         {phase === 'listening' && <button type="button" className="button outline" onClick={() => session.current?.finishTurn()}>Enviar fala</button>}
-        <small>O áudio do microfone é enviado ao Grok.</small>
+        <small id="assistant-microphone-note">O áudio do microfone é enviado ao Grok.</small>
       </div>
       <p className="voice-note" role="status">{pending ? 'Estou buscando os dados do bairro…' : phase ? notice || phaseText[phase] : notice || reading.message}</p>
     </footer>
