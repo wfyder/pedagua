@@ -9,8 +9,8 @@ import type { Phase } from './grok-voice'
 import { useVoice } from './voice'
 
 const phaseText: Record<Phase, string> = {
-  connecting: 'Conectando ao Grok…', listening: 'Ouvindo. Faça uma pausa para enviar a pergunta.',
-  processing: 'Consultando a simulação…', speaking: 'Reproduzindo a resposta…',
+  connecting: 'Preparando o microfone…', listening: 'Ouvindo. Faça uma pausa para enviar a pergunta.',
+  processing: 'Consultando os dados…', speaking: 'Reproduzindo a resposta…',
 }
 
 export function Assistant({ close, district }: { close: () => void; district: District }) {
@@ -85,11 +85,11 @@ export function Assistant({ close, district }: { close: () => void; district: Di
   const suggestions = ['Quanto choveu por aqui?', 'Qual é o nível de atenção?', 'O que aparece nas ocorrências?']
 
   return <Dialog title="Assistente Pé d’água" close={close} className="assistant-dialog">
-    <div className="assistant-context"><MapPin size={16} aria-hidden="true" /><strong>{localCatalog.bairros.find(item => item.id === activeDistrict)?.name ?? district.name}</strong><span>·</span><span>Dados simulados</span></div>
+    <div className="assistant-context"><MapPin size={16} aria-hidden="true" /><strong>{localCatalog.bairros.find(item => item.id === activeDistrict)?.name ?? district.name}</strong><span>·</span><span>Dados ilustrativos</span></div>
     <div className="conversation" role="log" aria-label="Conversa">
       {messages.length === 0 && <div className="assistant-welcome">
         <p><strong>Oi! Em que posso ajudar?</strong></p>
-        <p>Posso explicar a chuva e o nível de atenção na simulação do seu bairro.</p>
+        <p>Posso explicar a chuva e o nível de atenção no seu bairro.</p>
         <div className="assistant-suggestions" aria-label="Sugestões de perguntas">
           {suggestions.map(text => <button key={text} type="button" className="chip" disabled={pending || phase !== null} onClick={() => { setQuestion(text); void sendQuestion(text) }}>{text}</button>)}
         </div>

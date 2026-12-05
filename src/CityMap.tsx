@@ -139,8 +139,8 @@ export default function CityMap({ active, records, focusRequest, onSelect, onLis
   return <section className="panel map-panel" aria-labelledby="map-title">
     <header className="map-header"><div><h2 id="map-title">Mapa de Salvador</h2><p className="muted">{records.length} bairros na malha municipal, incluindo as ilhas.</p></div><button className="button outline" onClick={onList}>Ver em texto</button></header>
     <div className="map-modes" role="group" aria-label="Informação exibida no mapa">
-      <button className="chip" aria-pressed={mode === 'chuva'} onClick={() => setMode('chuva')}>Chuva simulada</button>
-      <button className="chip" aria-pressed={mode === 'demonstracao'} onClick={() => setMode('demonstracao')}>Ocorrências simuladas</button>
+      <button className="chip" aria-pressed={mode === 'chuva'} onClick={() => setMode('chuva')}>Chuva</button>
+      <button className="chip" aria-pressed={mode === 'demonstracao'} onClick={() => setMode('demonstracao')}>Ocorrências</button>
     </div>
     <div className="map-frame" ref={frame}>
       <div ref={container} className="map-canvas" hidden={unavailable} />

@@ -65,6 +65,20 @@ function citywideRainReply(least: boolean) {
   return sameLevel > 1 ? `${lead} ${level} Ao todo, ${sameLevel} bairros estão nesse nível.` : `${lead} ${level}`
 }
 
+function describeRain(district: District, leadWithLevel: boolean) {
+  const reading = district.monitoramento
+  const level = reading.rotulo.toLowerCase()
+  const amount = rainfall(reading)
+  const period = reading.periodo_horas
+  const first = leadWithLevel
+    ? `No cenário ilustrativo, ${district.name} está no nível de ${level}, com ${amount} acumulados em ${period} horas.`
+    : `Em ${district.name}, foram ${amount} em ${period} horas no cenário ilustrativo. Esse volume coloca o bairro no nível de ${level}.`
+  const detail = leadWithLevel
+    ? 'Esse nível usa o acumulado de chuva e serve como referência para interpretar o mapa.'
+    : 'Esse número é o total do período para o bairro inteiro.'
+  return `${first} ${detail} ${reading.orientacao}`
+}
+
 export function assistantReply(question: string, district: District, context: ConversationContext = {}) {
   const query = spoken(question)
   const mentioned = mentionedDistricts(query)
@@ -108,7 +122,7 @@ export function assistantReply(question: string, district: District, context: Co
   } else if (/^(?:muito )?(?:obrigad[oa]|valeu|agradeco)(?: pela ajuda)?$/.test(query)) {
     resposta = 'De nada! Se quiser consultar outro bairro, pode me dizer o nome.'
   } else if (/\b(?:nao (?:to|estou) vendo|nao (?:vejo|achei|encontrei|apareceu)|cade|onde (?:fica|vejo|aparece)|como (?:vejo|acho|encontro) no mapa)\b/.test(query)) {
-    resposta = `Quer achar ${target.name} no mapa? Busque pelo nome e escolha a camada Chuva simulada. O acumulado aparece no cartão do bairro.`
+    resposta = `Quer achar ${target.name} no mapa? Busque pelo nome e escolha a camada Chuva. O acumulado aparece no cartão do bairro.`
   } else if (/^(?:e )?(?:qual (?:e )?)?(?:a )?(?:fonte|de onde vem os dados|de onde vieram os dados|esses dados sao reais|os dados sao reais)$/.test(query)) {
     resposta = `A chuva que aparece em ${target.name} é ilustrativa. O número representa o total de ${m.periodo_horas} horas no nosso cenário.`
   } else if (unknownPlace) {
@@ -129,17 +143,16 @@ export function assistantReply(question: string, district: District, context: Co
     resposta = 'Quais são os dois bairros que você quer comparar? Pode me dizer os nomes.'
   } else if (assunto === 'ocorrencias' && (named || repeat || /\b(ocorrencias?|incidentes?|aconteceu|aqui|la|por ai)\b/.test(query))) {
     const example = districtExample(target.id)
-    resposta = `O mapa mostra um exemplo fictício em ${target.name}. ${example.type}. ${example.description}`
+    const guidance = example.guidance ?? 'Você encontra esse exemplo na camada Ocorrências do mapa.'
+    resposta = `O mapa mostra um exemplo fictício em ${target.name}. ${example.type}. ${example.description} ${guidance}`
   } else if (named || (repeat && assunto) || (assunto && /^(?:e )?(?:aqui|la|por aqui|por la|no meu bairro)$/.test(query)) || /\b(chuva|choveu|alagamento|deslizamento|risco|tempo|situacao|nivel|alerta|bairro|acumulado|dados|fonte|periodo|janela|orientacao|seguro|segura|horas)\b/.test(query)) {
     assunto ??= 'chuva'
     if (m.nivel === 'desconhecido') {
       resposta = `O cartão de ${target.name} está sem valor de chuva nessa simulação.`
     } else if (/\bonde\b.*\b(?:chove|chovendo|choveu)\b/.test(query)) {
       resposta = `Em ${target.name}, o mapa mostra ${rainfall(m)} de chuva simulada em ${m.periodo_horas} horas para o bairro inteiro. Para uma rua específica, a simulação não tem esse detalhe.`
-    } else if (assunto === 'nivel') {
-      resposta = `Na simulação, ${target.name} está no nível de ${m.rotulo.toLowerCase()}, com ${rainfall(m)} em ${m.periodo_horas} horas. ${m.orientacao}`
     } else {
-      resposta = `Em ${target.name}, foram ${rainfall(m)} em ${m.periodo_horas} horas na simulação.`
+      resposta = describeRain(target, assunto === 'nivel')
     }
   } else if (repeat) {
     resposta = 'Qual informação você quer que eu repita? Pode ser a chuva, o nível ou uma ocorrência da simulação.'
