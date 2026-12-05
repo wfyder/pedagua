@@ -85,6 +85,32 @@ test('retoma assunto e compara bairros sem perder o contexto', async () => {
   assert.match((await ask('Tá chovendo agora em Ondina?')).resposta, /boletim meteorológico oficial/)
 })
 
+test('a assistente lida com transcrição, perguntas curtas e lugares fora do mapa', async () => {
+  const ask = async (pergunta: string, bairro = 'bom-jua', contexto?: ReturnType<typeof answerSchema.parse>['contexto']) =>
+    answerSchema.parse(await (await post('assistente', JSON.stringify({ bairro, pergunta, contexto }))).json())
+  const ondina = await ask('Quero ouvir Dandina.')
+  assert.equal(ondina.bairro, 'ondina')
+  assert.match(ondina.resposta, /Ondina.*25 mm.*simulação/)
+  assert.equal(ondina.contexto?.assunto, 'chuva')
+  const now = await ask('E agora?', ondina.bairro, ondina.contexto)
+  assert.match(now.resposta, /Ondina.*tempo real/)
+  assert.doesNotMatch(now.resposta, /25 mm/)
+  assert.match((await ask('Agora')).resposta, /tempo real/)
+  const unknown = await ask('Qual o nível de Recife?', ondina.bairro, ondina.contexto)
+  assert.match(unknown.resposta, /Não encontrei/)
+  assert.equal(unknown.contexto?.assunto, 'chuva')
+  assert.equal((await ask('Quero ouvir Xiridim.', ondina.bairro)).bairro, 'ondina')
+  assert.match((await ask('Você me ouviu?')).resposta, /Sua mensagem chegou/)
+  assert.match((await ask('Pode repetir?', ondina.bairro, { assunto: 'chuva' })).resposta, /Ondina.*25 mm/)
+  assert.match((await ask('Qual a diferença entre observação e atenção?')).resposta, /80 mm/)
+  assert.match((await ask('Preciso chamar a Defesa Civil?')).resposta, /199/)
+  assert.match((await ask('Qual bairro está pior?')).resposta, /maior acumulado simulado/)
+  const list = catalogSchema.parse(await (await get('bairros')).json()).bairros
+  for (const bairro of list) {
+    assert.equal((await ask(`Qual o nível em ${bairro.name}?`)).bairro, bairro.id, bairro.name)
+  }
+})
+
 test('erros HTTP são tipados e usam códigos apropriados', async () => {
   for (const [response, status] of [
     [await get('bairros/inexistente/monitoramento'), 404], [await get('bairros/teste/extra'), 404],

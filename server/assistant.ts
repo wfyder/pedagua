@@ -7,8 +7,11 @@ export const introductions = ['Pelo cenário simulado,', 'Na nossa simulação,'
 export const parseIntroduction = (value: unknown) => introductions.find(option => option === value)
 
 const spoken = (text: string) => normalize(text).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
+// Formas que aparecem na transcrição de “da Ondina”.
+const spokenAliases: Record<string, string[]> = { ondina: ['dandina', 'da andina', 'daondina'] }
 const districtNames = catalog.bairros.flatMap(district =>
-  district.name.split(/[\/\\]/).map(name => ({ district, name: spoken(name) }))
+  [...district.name.split(/[\/\\]/), ...(spokenAliases[district.id] ?? [])]
+    .map(name => ({ district, name: spoken(name) }))
 ).sort((a, b) => b.name.length - a.name.length)
 
 function mentionedDistricts(query: string): District[] {
@@ -65,7 +68,8 @@ export function assistantReply(question: string, district: District, context: Co
   const mentioned = mentionedDistricts(query)
   const named = mentioned[0]
   const previous = context.bairro_anterior ? findDistrict(context.bairro_anterior) : undefined
-  const assunto = /\b(ocorrencias?|incidentes?|o que aconteceu)\b/.test(query) ? 'ocorrencias'
+  const repeat = /^(?:pode repetir|repete(?: por favor)?|nao entendi|fala de novo|diga de novo)$/.test(query)
+  let assunto = /\b(ocorrencias?|incidentes?|o que aconteceu)\b/.test(query) ? 'ocorrencias'
     : /\b(nivel|alerta|risco|segur[oa]|orientacao|atencao)\b/.test(query) ? 'nivel'
     : /\b(chuva|choveu|chove|chovendo|precipitacao|acumulad[oa])\b/.test(query) ? 'chuva'
     : context.assunto
@@ -79,14 +83,23 @@ export function assistantReply(question: string, district: District, context: Co
   const both = /\b(?:dos dois|das duas|entre eles|entre elas|entre os dois|entre esses bairros)\b/.test(query)
   const pair = mentioned.length > 1 ? mentioned.slice(0, 4)
     : both && previous && previous.id !== target.id ? [target, previous] : []
+  const now = /\b(?:agora|hoje|amanha|tempo real|previsao|vai chover|nas proximas horas)\b/
+  const weather = /\b(?:chuva|chove|choveu|chover|chovendo|tempo|previsao)\b/
+  const levelExplanation = /\b(?:como funciona|o que significa|o que quer dizer|quais sao os niveis|qual a diferenca)\b/.test(query)
+    && /\b(?:nivel|niveis|alerta|observacao|atencao)\b/.test(query)
+  const unknownPlace = !named && (
+    /\b(?:em|no bairro|na regiao)\s+(?!meu bairro\b|salvador\b|areas?\b|caso\b)[a-z ]+$/.test(query)
+    || /\b(?:nivel|chuva|ocorrencias?) (?:de|do|da) (?!chuva\b|atencao\b|alerta\b|aqui\b|hoje\b|salvador\b|meu bairro\b|observacao\b)[a-z ]+$/.test(query)
+    || /\b(?:quero ouvir|fale sobre|me fale sobre) (?:sobre )?(?!(?:mais|a resposta|de novo|o nivel|a chuva)\b)[a-z ]+$/.test(query)
+  )
   let resposta: string
   if (finalizar) {
     resposta = 'Tudo certo. Até mais!'
-  } else if (/^(?:oi )?(?:(?:voce|tu) )?(?:me (?:escuta|ouve|ouvindo)|ta me (?:ouvindo|escutando)|esta me (?:ouvindo|escutando))$/.test(query)) {
+  } else if (/^(?:oi )?(?:(?:voce|tu) )?(?:me (?:escuta|escutou|ouve|ouviu|ouvindo)|ta me (?:ouvindo|escutando)|esta me (?:ouvindo|escutando))$/.test(query)) {
     resposta = 'Sua mensagem chegou! Pode falar.'
   } else if (/\b(?:casa|barraco|imovel|muro|telhado|parede)\b.*\b(?:cair|desabar|ceder|rachaduras?|estalando)\b|\b(?:rachaduras?|desabando)\b/.test(query)) {
     resposta = 'Entendo a preocupação. A chuva simulada não permite avaliar se o imóvel corre risco de cair. Se houver sinais de desabamento ou perigo imediato, afaste-se se puder fazer isso com segurança e ligue 199 para a Defesa Civil.'
-  } else if (/\b(199|socorro|emergencia|evacuar|evacuacao|perigo|preso|urgente|abrigo|fugir|sirene)\b/.test(query)) {
+  } else if (/\b(199|socorro|defesa civil|emergencia|evacuar|evacuacao|perigo|preso|urgente|abrigo|fugir|sirene)\b/.test(query)) {
     resposta = safety
   } else if (/^(?:oi|ola|opa|e ai|bom dia|boa tarde|boa noite|tudo bem)(?: tudo bem)?$/.test(query)) {
     resposta = `Oi! Posso te ajudar a entender a chuva simulada em ${target.name}. O que você quer saber?`
@@ -96,22 +109,27 @@ export function assistantReply(question: string, district: District, context: Co
     resposta = `Quer achar ${target.name} no mapa? Busque pelo nome e escolha a camada Chuva simulada. O acumulado aparece no cartão do bairro.`
   } else if (/^(?:e )?(?:qual (?:e )?)?(?:a )?(?:fonte|de onde vem os dados|de onde vieram os dados|esses dados sao reais|os dados sao reais)$/.test(query)) {
     resposta = `A chuva que aparece em ${target.name} é ilustrativa. O número representa o total de ${m.periodo_horas} horas no nosso cenário.`
-  } else if (/\b(?:agora|hoje|amanha|tempo real|previsao|vai chover|nas proximas horas)\b/.test(query) && /\b(?:chuva|choveu|chover|chovendo|tempo|previsao)\b/.test(query)) {
-    resposta = `Aqui eu consigo explicar a chuva simulada de ${target.name}. Para saber se está chovendo agora ou ver a previsão, consulte o boletim meteorológico oficial.`
+  } else if (unknownPlace) {
+    assunto = context.assunto
+    resposta = 'Não encontrei esse local na lista. Pode me dizer o nome de um bairro de Salvador?'
+  } else if (/^(?:e )?agora$/.test(query) || (now.test(query) && (weather.test(query) || named || assunto))) {
+    const location = citywide ? 'Salvador' : target.name
+    resposta = assunto === 'ocorrencias' && !weather.test(query)
+      ? `Tenho apenas exemplos fictícios de ocorrências em ${location}. Para informações atuais, consulte a Defesa Civil.`
+      : `Você quer saber como está a chuva agora em ${location}? Aqui tenho só os dados da simulação. Para acompanhar a chuva em tempo real, consulte um boletim meteorológico oficial.`
+  } else if (levelExplanation) {
+    resposta = 'Os níveis ajudam a ler a simulação. Abaixo de 80 mm é observação. De 80 a menos de 120 mm é atenção. De 120 a menos de 150 mm é alerta. A partir de 150 mm é alerta máximo. Esses rótulos servem para a demonstração.'
   } else if (comparison && pair.length > 1) {
     resposta = compareDistricts(pair, least)
-  } else if (!named && comparison && (citywide || /\bqual (?:e )?o bairro\b/.test(query))) {
+  } else if (!named && comparison && (citywide || /\bqual (?:e )?(?:o )?bairro\b/.test(query))) {
     resposta = citywideRainReply(least)
   } else if (comparison && (both || (comparativeDistricts && !query.includes('nivel')))) {
     resposta = 'Quais são os dois bairros que você quer comparar? Pode me dizer os nomes.'
-  } else if (/\b(?:como funciona|o que significa|o que quer dizer|quais sao os niveis|qual a diferenca)\b/.test(query) && /\b(?:nivel|niveis|alerta|observacao|atencao)\b/.test(query)) {
-    resposta = 'Os níveis ajudam a ler a simulação. Abaixo de 80 mm é observação. De 80 a menos de 120 mm é atenção. De 120 a menos de 150 mm é alerta. A partir de 150 mm é alerta máximo. Esses rótulos servem para a demonstração.'
-  } else if (!named && /\b(?:em|no bairro|na regiao)\s+(?!meu bairro\b|salvador\b|areas?\b|caso\b)[a-z ]+$/.test(query)) {
-    resposta = 'Não encontrei esse local na lista. Pode me dizer o nome de um bairro de Salvador?'
-  } else if (assunto === 'ocorrencias' && (named || /\b(ocorrencias?|incidentes?|aconteceu|aqui|la|por ai)\b/.test(query))) {
+  } else if (assunto === 'ocorrencias' && (named || repeat || /\b(ocorrencias?|incidentes?|aconteceu|aqui|la|por ai)\b/.test(query))) {
     const example = districtExample(target.id)
     resposta = `O mapa mostra um exemplo fictício em ${target.name}. ${example.type}. ${example.description}`
-  } else if (named || (assunto && /^(?:e )?(?:aqui|la|por aqui|por la|no meu bairro)$/.test(query)) || /\b(chuva|choveu|alagamento|deslizamento|risco|tempo|situacao|nivel|alerta|bairro|acumulado|dados|fonte|periodo|janela|orientacao|seguro|segura|horas)\b/.test(query)) {
+  } else if (named || (repeat && assunto) || (assunto && /^(?:e )?(?:aqui|la|por aqui|por la|no meu bairro)$/.test(query)) || /\b(chuva|choveu|alagamento|deslizamento|risco|tempo|situacao|nivel|alerta|bairro|acumulado|dados|fonte|periodo|janela|orientacao|seguro|segura|horas)\b/.test(query)) {
+    assunto ??= 'chuva'
     if (m.nivel === 'desconhecido') {
       resposta = `O cartão de ${target.name} está sem valor de chuva nessa simulação.`
     } else if (/\bonde\b.*\b(?:chove|chovendo|choveu)\b/.test(query)) {
@@ -121,6 +139,8 @@ export function assistantReply(question: string, district: District, context: Co
     } else {
       resposta = `Em ${target.name}, foram ${rainfall(m)} em ${m.periodo_horas} horas na simulação.`
     }
+  } else if (repeat) {
+    resposta = 'Qual informação você quer que eu repita? Pode ser a chuva, o nível ou uma ocorrência da simulação.'
   } else {
     resposta = 'Você quer localizar o bairro no mapa, entender o nível de atenção ou consultar outro lugar?'
   }

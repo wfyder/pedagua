@@ -70,7 +70,7 @@ export function Assistant({ close, district }: { close: () => void; district: Di
     setPlaying(null)
     setNotice('')
     const call = new GrokVoice(activeDistrict, context.current, {
-      onPhase: setPhase, onExchange: addAnswer,
+      onPhase: setPhase, onNotice: setNotice, onExchange: addAnswer,
       onEnd(message) {
         if (session.current !== call) return
         session.current = null
@@ -124,7 +124,7 @@ export function Assistant({ close, district }: { close: () => void; district: Di
         {phase === 'listening' && <button type="button" className="button outline" onClick={() => session.current?.finishTurn()}>Enviar fala</button>}
         <small>O áudio do microfone é enviado ao Grok.</small>
       </div>
-      <p className="voice-note" role="status">{pending ? 'Estou buscando os dados do bairro…' : phase ? phaseText[phase] : notice || reading.message}</p>
+      <p className="voice-note" role="status">{pending ? 'Estou buscando os dados do bairro…' : phase ? notice || phaseText[phase] : notice || reading.message}</p>
     </footer>
   </Dialog>
 }

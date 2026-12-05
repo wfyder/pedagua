@@ -6,6 +6,7 @@ import { ApprovedAudio } from './approved-audio'
 export type Phase = 'connecting' | 'listening' | 'processing' | 'speaking'
 type Callbacks = {
   onPhase: (phase: Phase) => void
+  onNotice: (message: string) => void
   onExchange: (question: string, answer: AssistantAnswer) => void
   onEnd: (message: string) => void
 }
@@ -117,7 +118,12 @@ export class GrokVoice {
 
   finishTurn() {
     if (this.phase !== 'listening' || this.chunks < 3) return
+    if (!this.voiced) {
+      this.callbacks.onNotice('Ainda não ouvi sua fala. Fale perto do microfone ou use o campo de texto.')
+      return
+    }
     try {
+      this.callbacks.onNotice('')
       this.enter('processing', 20000)
       this.send({ type: 'input_audio_buffer.commit' })
     } catch { this.close('Falha ao enviar sua pergunta. Você pode digitar.') }
@@ -153,7 +159,11 @@ export class GrokVoice {
         if (this.phase !== 'processing' || !this.committedId || e.item_id !== this.committedId) break
         this.committedId = undefined
         const question = e.transcript?.trim()
-        if (!question || question.length > 300) throw new Error('Não consegui identificar uma pergunta de até 300 caracteres. Tente novamente ou digite.')
+        if (!question || question.length > 300) {
+          this.listen()
+          this.callbacks.onNotice('Não entendi essa fala. Tente uma pergunta mais curta ou use o campo de texto.')
+          break
+        }
         const answer = await ask(question, this.district, this.abort.signal, this.context)
         if (this.abort.signal.aborted) return
         this.district = answer.bairro
@@ -185,8 +195,13 @@ export class GrokVoice {
         }, Math.max(0, this.playbackEnd - this.audio!.currentTime) * 1000 + 250)
         break
       }
-      case 'error':
       case 'conversation.item.input_audio_transcription.failed':
+        if (this.phase === 'processing' && e.item_id === this.committedId) {
+          this.listen()
+          this.callbacks.onNotice('A transcrição falhou. Pode falar de novo ou digitar.')
+        }
+        break
+      case 'error':
         throw new Error('O Grok não conseguiu processar o áudio. Tente novamente ou digite.')
     }
   }
