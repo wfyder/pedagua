@@ -10,8 +10,15 @@ export function assistantReply(question: string, district: District) {
   const named = [...catalog.bairros].sort((a,b) => b.name.length - a.name.length).find(item => (' ' + query + ' ').includes(' ' + normalize(item.name) + ' '))
   const target = named ?? district
   const m = target.monitoramento
+  const finalizar = /^(?:e isso(?: mesmo)?|so isso(?: mesmo)?|era so isso|por enquanto e so|tchau|ate logo|pode encerrar)(?: (?:obrigad[oa]|valeu))?$/.test(query)
   let resposta: string
-  if (/\b(199|socorro|emergencia|evacuar|evacuacao|perigo|preso|urgente|abrigo|fugir|sirene)\b/.test(query)) {
+  if (finalizar) {
+    resposta = 'Tudo certo. Até mais!'
+  } else if (/^(?:oi )?(?:(?:voce|tu) )?(?:me (?:escuta|ouve|ouvindo)|ta me (?:ouvindo|escutando)|esta me (?:ouvindo|escutando))$/.test(query)) {
+    resposta = 'Sua mensagem chegou! Pode falar.'
+  } else if (/\b(?:casa|barraco|imovel|muro|telhado|parede)\b.*\b(?:cair|desabar|ceder|rachaduras?|estalando)\b|\b(?:rachaduras?|desabando)\b/.test(query)) {
+    resposta = 'Entendo a preocupação. A chuva simulada não permite avaliar se o imóvel corre risco de cair. Se houver sinais de desabamento ou perigo imediato, afaste-se se puder fazer isso com segurança e ligue 199 para a Defesa Civil.'
+  } else if (/\b(199|socorro|emergencia|evacuar|evacuacao|perigo|preso|urgente|abrigo|fugir|sirene)\b/.test(query)) {
     resposta = safety
   } else if (/^(?:oi|ola|opa|e ai|bom dia|boa tarde|boa noite|tudo bem)(?: tudo bem)?$/.test(query)) {
     resposta = `Oi! Posso te ajudar a entender a chuva simulada em ${target.name}. O que você quer saber?`
@@ -38,5 +45,5 @@ export function assistantReply(question: string, district: District) {
   } else {
     resposta = 'Você quer localizar o bairro no mapa, entender o nível de atenção ou consultar outro lugar?'
   }
-  return { modo: 'simulado' as const, bairro: target.id, resposta }
+  return { modo: 'simulado' as const, bairro: target.id, resposta, finalizar }
 }

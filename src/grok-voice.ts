@@ -39,6 +39,7 @@ export class GrokVoice {
   private configured = false
   private approved?: ApprovedAudio
   private committedId?: string
+  private endAfterPlayback = false
 
   constructor(district: string, callbacks: Callbacks) {
     this.district = district
@@ -153,6 +154,7 @@ export class GrokVoice {
         const answer = await ask(question, this.district, this.abort.signal)
         if (this.abort.signal.aborted) return
         this.district = answer.bairro
+        this.endAfterPlayback = answer.finalizar === true
         this.callbacks.onExchange(question, answer.resposta, answer.bairro)
         this.approved = new ApprovedAudio(answer.resposta)
         this.playbackEnd = this.audio!.currentTime
@@ -173,7 +175,10 @@ export class GrokVoice {
         this.approved = undefined
         for (const chunk of chunks) this.play(chunk)
         window.clearTimeout(this.deadline)
-        this.deadline = window.setTimeout(() => this.listen(), Math.max(0, this.playbackEnd - this.audio!.currentTime) * 1000 + 250)
+        this.deadline = window.setTimeout(() => {
+          if (this.endAfterPlayback) this.close('Conversa por voz encerrada.')
+          else this.listen()
+        }, Math.max(0, this.playbackEnd - this.audio!.currentTime) * 1000 + 250)
         break
       }
       case 'error':

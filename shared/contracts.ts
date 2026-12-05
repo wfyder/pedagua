@@ -36,7 +36,7 @@ export const occurrencesSchema = z.object({
   ocorrencias: z.array(z.object({ id: z.string(), descricao: z.string(), registrado_em: date })),
 })
 export const questionSchema = z.object({ bairro: districtId, pergunta: z.string().trim().min(1).max(300) }).strict()
-export const answerSchema = z.object({ modo: z.literal('simulado'), resposta: z.string().min(1).max(1500), bairro: districtId, abertura: z.string().optional() })
+export const answerSchema = z.object({ modo: z.literal('simulado'), resposta: z.string().min(1).max(1500), bairro: districtId, abertura: z.string().optional(), finalizar: z.boolean().optional() })
 export const voiceRequestSchema = z.object({ bairro: districtId }).strict()
 export const secretSchema = z.object({
   value: z.string().min(1).max(4096).regex(/^[A-Za-z0-9._~-]+$/),
