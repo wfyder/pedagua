@@ -21,6 +21,7 @@ const initialDistrict = districts[0]!
 export default function App() {
   const [records, setRecords] = useState(districts)
   const [selected, setSelected] = useState(initialDistrict.id)
+  const [focusRequest, setFocusRequest] = useState(0)
   const [query, setQuery] = useState(initialDistrict.name)
   const [error, setError] = useState('')
   const [screen, setScreen] = useState<'list' | 'assistant' | null>(null)
@@ -60,9 +61,13 @@ export default function App() {
     const term = normalize(query)
     const exact = records.find(district => normalize(district.name) === term)
     const matches = term ? records.filter(district => normalize(district.name).includes(term)) : []
-    if (exact) select(exact.id)
-    else if (matches.length === 1) select(matches[0]!.id)
-    else setError(!term ? 'Digite o nome de um bairro.' : matches.length ? 'Digite um nome mais específico.' : 'Bairro não encontrado. Escolha um bairro da lista.')
+    const district = exact ?? (matches.length === 1 ? matches[0] : undefined)
+    if (district) {
+      select(district.id)
+      setFocusRequest(request => request + 1)
+      return
+    }
+    setError(!term ? 'Digite o nome de um bairro.' : matches.length ? 'Digite um nome mais específico.' : 'Bairro não encontrado. Escolha um bairro da lista.')
   }
 
   return <>
@@ -105,7 +110,7 @@ export default function App() {
           <button className="button primary listen" onClick={() => voice.speak(`${active.name}, Salvador. Nível demonstrativo: ${details.rotulo}. ${details.resumo} Fonte: ${details.fonte}. Chuva em ${details.periodo_horas} horas: ${rainfall(details)}. ${details.orientacao} ${safety}`)}>{voice.speaking ? <AudioLines size={20} /> : <Volume2 size={20} />}{voice.speaking ? 'Parar leitura' : 'Ouvir informações deste bairro'}</button>
           {voice.message && <p role="status">{voice.message}</p>}
         </div>
-        <Suspense fallback={<p className="panel map-loading" role="status">Carregando mapa…</p>}><CityMap active={active} records={records} onSelect={select} onList={() => setScreen('list')} /></Suspense>
+        <Suspense fallback={<p className="panel map-loading" role="status">Carregando mapa…</p>}><CityMap active={active} records={records} focusRequest={focusRequest} onSelect={select} onList={() => setScreen('list')} /></Suspense>
       </div>
       <aside className="emergency panel" aria-labelledby="emergency-title">
         <span className="emergency-icon"><Phone size={23} aria-hidden="true" /></span><div><h2 id="emergency-title">Defesa Civil · 199</h2><p className="muted">Em caso de risco real, peça ajuda. Atendimento 24 horas.</p></div><a className="button outline" href="tel:199"><Phone size={17} /> Ligar para 199</a>

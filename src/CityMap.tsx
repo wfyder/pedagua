@@ -27,12 +27,14 @@ const style: StyleSpecification = {
   ],
 }
 
-type Props = { active: District; records: District[]; onSelect: (id: string) => void; onList: () => void }
+type Props = { active: District; records: District[]; focusRequest: number; onSelect: (id: string) => void; onList: () => void }
 
-export default function CityMap({ active, records, onSelect, onList }: Props) {
+export default function CityMap({ active, records, focusRequest, onSelect, onList }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
-  const lastFocused = useRef(active.id)
+  const lastFocused = useRef({ id: active.id, request: 0 })
+  const frame = useRef<HTMLDivElement>(null)
+  const [overviewRequest, setOverviewRequest] = useState(0)
   const selectRef = useRef(onSelect)
   const [drawn, setDrawn] = useState(false)
   const [ready, setReady] = useState(false)
@@ -107,13 +109,28 @@ export default function CityMap({ active, records, onSelect, onList }: Props) {
     label.setAttribute('aria-hidden', 'true')
     label.textContent = active.name
     const marker = new maplibregl.Marker({ element: label, anchor: 'top', offset: [0, 11] }).setLngLat(active.center).addTo(map)
-    if (lastFocused.current !== active.id) {
-      lastFocused.current = active.id
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      map.easeTo({ center: active.center, zoom: Math.max(14.6, map.getZoom()), duration: reducedMotion ? 0 : 650 })
-    }
     return () => { marker.remove() }
   }, [active, records, ready, colors])
+
+  const [longitude, latitude] = active.center
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    const requested = lastFocused.current.request !== focusRequest
+    if (!requested && lastFocused.current.id === active.id) return
+    lastFocused.current = { id: active.id, request: focusRequest }
+    map.easeTo({
+      center: [longitude, latitude],
+      zoom: requested ? 14.6 : Math.max(14.6, map.getZoom()),
+      duration: 650,
+    })
+  }, [active.id, longitude, latitude, ready, focusRequest])
+
+  useEffect(() => {
+    if (focusRequest === 0) return
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    frame.current?.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'instant' : 'smooth' })
+  }, [focusRequest])
 
   useEffect(() => {
     if (ready) mapRef.current?.setLayoutProperty('relief', 'visibility', relief ? 'visible' : 'none')
@@ -125,15 +142,18 @@ export default function CityMap({ active, records, onSelect, onList }: Props) {
       <button className="chip" aria-pressed={mode === 'chuva'} onClick={() => setMode('chuva')}>Chuva simulada</button>
       <button className="chip" aria-pressed={mode === 'demonstracao'} onClick={() => setMode('demonstracao')}>Ocorrências simuladas</button>
     </div>
-    <div className="map-frame">
+    <div className="map-frame" ref={frame}>
       <div ref={container} className="map-canvas" hidden={unavailable} />
-      {(!drawn || unavailable) && <DistrictDrawing colors={colors} active={active} records={records} onSelect={onSelect} />}
+      {(!drawn || unavailable) && <>
+        <DistrictDrawing colors={colors} active={active} records={records} onSelect={onSelect} focused={focusRequest !== overviewRequest} />
+        {focusRequest !== overviewRequest && <div className="map-controls"><button aria-label="Mostrar todos os bairros" title="Mostrar todos os bairros" onClick={() => setOverviewRequest(focusRequest)}><LocateFixed size={19} /></button></div>}
+      </>}
       {drawn && !unavailable && <>
         {tilesOffline && <p className="map-notice" role="status">Parte do mapa está indisponível.</p>}
         <div className="map-controls" aria-label="Controles do mapa">
           <button aria-label="Aproximar mapa" title="Aproximar" onClick={() => mapRef.current?.zoomIn()}><Plus size={19} /></button>
           <button aria-label="Afastar mapa" title="Afastar" onClick={() => mapRef.current?.zoomOut()}><Minus size={19} /></button>
-          <button aria-label="Mostrar todos os bairros" title="Mostrar todos os bairros" onClick={() => mapRef.current?.fitBounds(bounds, { padding: 28, duration: 0 })}><LocateFixed size={19} /></button>
+          <button aria-label="Mostrar todos os bairros" title="Mostrar todos os bairros" onClick={() => { setOverviewRequest(focusRequest); mapRef.current?.fitBounds(bounds, { padding: 28, duration: 0 }) }}><LocateFixed size={19} /></button>
           <button aria-label="Mostrar relevo" aria-pressed={relief} title="Mostrar relevo" onClick={() => setRelief(value => !value)}><Layers size={19} /></button>
         </div>
       </>}

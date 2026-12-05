@@ -5,7 +5,7 @@ type Geometry = { type: 'Polygon'; coordinates: number[][][] } | { type: 'MultiP
 type Feature = { properties: { id: string }; geometry: Geometry }
 const project = ([lon, lat]: number[]) => [((lon ?? 0) + 38.67) * 974, (-12.73 - (lat ?? 0)) * 1000]
 
-export function DistrictDrawing({ records, active, onSelect, colors }: { colors: Record<string, string>; records: District[]; active: District; onSelect: (id: string) => void }) {
+export function DistrictDrawing({ records, active, onSelect, colors, focused }: { focused: boolean; colors: Record<string, string>; records: District[]; active: District; onSelect: (id: string) => void }) {
   const [paths, setPaths] = useState<{ id: string; d: string }[]>([])
   const [error, setError] = useState(false)
   useEffect(() => {
@@ -22,8 +22,10 @@ export function DistrictDrawing({ records, active, onSelect, colors }: { colors:
     return () => controller.abort()
   }, [])
   const districts = new Map(records.map(d => [d.id, d]))
+  const [x = 0, y = 0] = project(active.center)
+  const viewBox = focused ? [x - 39, y - 31.5, 78, 63].join(' ') : '0 0 375 302'
   return <div className="territory-drawing">
-    <svg viewBox="0 0 375 302" aria-label="Bairros de Salvador" role="group">{paths.map(({ id, d }) => {
+    <svg viewBox={viewBox} aria-label="Bairros de Salvador" role="group">{paths.map(({ id, d }) => {
       const district = districts.get(id)
       return <path key={id} d={d} fill={colors[id] ?? '#475569'} fillOpacity={active.id === id ? 1 : 0.7} stroke="white" strokeWidth=".6" fillRule="evenodd" onClick={() => onSelect(id)}><title>{district?.name}</title></path>
     })}</svg>
