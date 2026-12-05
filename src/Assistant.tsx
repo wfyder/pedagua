@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Mic, Send, Volume2 } from 'lucide-react'
+import { MapPin, Mic, Send, Square, Volume2 } from 'lucide-react'
 import type { District } from '../shared/contracts'
 import { Dialog } from './Dialog'
 import { ask } from './services'
@@ -21,6 +21,7 @@ export function Assistant({ close, district }: { close: () => void; district: Di
   const [phase, setPhase] = useState<Phase | null>(null)
   const [notice, setNotice] = useState('')
   const [question, setQuestion] = useState('')
+  const [playing, setPlaying] = useState<number | null>(null)
   const [messages, setMessages] = useState<{ question: string; answer: string }[]>([])
   const [pending, setPending] = useState(false)
   const tail = useRef<HTMLDivElement>(null)
@@ -38,12 +39,17 @@ export function Assistant({ close, district }: { close: () => void; district: Di
     setMessages(previous => [...previous, { question, answer }])
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const text = question.trim()
+    void sendQuestion(question)
+  }
+
+  async function sendQuestion(value: string) {
+    const text = value.trim()
     if (!text || request.current) return
     session.current?.close()
     reading.stopSpeaking()
+    setPlaying(null)
     setNotice('')
     const controller = new AbortController()
     request.current = controller
@@ -59,6 +65,7 @@ export function Assistant({ close, district }: { close: () => void; district: Di
     if (session.current) { session.current.close('Conversa por voz encerrada.'); return }
     if (request.current) return
     reading.stopSpeaking()
+    setPlaying(null)
     setNotice('')
     const call = new GrokVoice(context.current, {
       onPhase: setPhase, onExchange: addAnswer,
@@ -73,25 +80,49 @@ export function Assistant({ close, district }: { close: () => void; district: Di
     void call.start()
   }
 
-  return <Dialog title="Assistente Pé d'agua" close={close}>
-    <p className="dialog-note">Bairro selecionado: <strong>{district.name}</strong>. Faça uma pergunta sobre os dados simulados.</p>
+  const suggestions = ['Quanto choveu por aqui?', 'Qual é o nível de atenção?', 'De onde vêm os dados?']
+
+  return <Dialog title="Assistente Pé d’água" close={close} className="assistant-dialog">
+    <div className="assistant-context"><MapPin size={16} aria-hidden="true" /><strong>{district.name}</strong><span>·</span><span>Dados simulados</span></div>
     <div className="conversation" role="log" aria-label="Conversa">
-      {messages.length === 0 && <p className="reply">Você pode perguntar “Quanto choveu em Valéria?” ou “Qual é o nível em Bom Juá?”.</p>}
-      {messages.map((message, index) => <div className="exchange" key={index}>
-        <p className="question"><span className="sr-only">Você: </span>{message.question}</p>
-        <div className="reply"><p><span className="sr-only">Assistente: </span>{message.answer}</p><button onClick={() => { session.current?.close(); reading.speak(message.answer) }} className="button outline"><Volume2 size={17} />{reading.speaking ? 'Parar áudio' : 'Ouvir resposta'}</button></div>
-      </div>)}
-      {pending && <p role="status">Consultando a simulação…</p>}
+      {messages.length === 0 && <div className="assistant-welcome">
+        <p><strong>Oi! Em que posso ajudar?</strong></p>
+        <p>Posso explicar a chuva e o nível de atenção na simulação do seu bairro.</p>
+        <div className="assistant-suggestions" aria-label="Sugestões de perguntas">
+          {suggestions.map(text => <button key={text} type="button" className="chip" disabled={pending || phase !== null} onClick={() => { setQuestion(text); void sendQuestion(text) }}>{text}</button>)}
+        </div>
+      </div>}
+      {messages.map((message, index) => {
+        const active = reading.speaking && playing === index
+        return <div className="exchange" key={index}>
+          <p className="question"><span className="sr-only">Você: </span>{message.question}</p>
+          <div className="reply">
+            <p><span className="sr-only">Assistente: </span>{message.answer}</p>
+            <button type="button" className="assistant-audio" onClick={() => {
+              session.current?.close()
+              if (active) reading.stopSpeaking()
+              else reading.speak(message.answer, true)
+              setPlaying(active ? null : index)
+            }}><Volume2 size={16} aria-hidden="true" />{active ? 'Parar áudio' : 'Ouvir resposta'}</button>
+          </div>
+        </div>
+      })}
       <div ref={tail} />
     </div>
-    <form className="assistant-form" onSubmit={submit}>
-      <label className="sr-only" htmlFor="question">Sua pergunta</label>
-      <input id="question" value={question} disabled={pending} onChange={event => setQuestion(event.target.value)} maxLength={300} placeholder="Digite sua pergunta" />
-      <button className="button primary" aria-label="Enviar pergunta" disabled={pending || !question.trim()}><Send size={19} /></button>
-    </form>
-    <p className="dialog-note">Na conversa por voz, seu microfone envia áudio ao Grok.</p>
-    <button type="button" className="button outline" disabled={pending} aria-pressed={phase !== null} onClick={toggleCall}><Mic size={18} />{phase ? 'Encerrar voz' : 'Conversar por voz'}</button>
-    {phase === 'listening' && <button type="button" className="button outline" onClick={() => session.current?.finishTurn()}>Enviar fala</button>}
-    <p className="voice-note" role="status">{phase ? phaseText[phase] : notice || reading.message}</p>
+    <footer className="assistant-composer">
+      <form className="assistant-form" onSubmit={submit}>
+        <label className="sr-only" htmlFor="question">Sua pergunta</label>
+        <input id="question" value={question} disabled={pending} onChange={event => setQuestion(event.target.value)} maxLength={300} placeholder="Digite sua pergunta" />
+        <button className="button primary" aria-label="Enviar pergunta" disabled={pending || !question.trim()}><Send size={19} aria-hidden="true" /></button>
+      </form>
+      <div className="assistant-voice">
+        <button type="button" className="button outline" disabled={pending} aria-pressed={phase !== null} onClick={toggleCall}>
+          {phase ? <Square size={16} aria-hidden="true" /> : <Mic size={17} aria-hidden="true" />}{phase ? 'Encerrar voz' : 'Conversar por voz'}
+        </button>
+        {phase === 'listening' && <button type="button" className="button outline" onClick={() => session.current?.finishTurn()}>Enviar fala</button>}
+        <small>O áudio do microfone é enviado ao Grok.</small>
+      </div>
+      <p className="voice-note" role="status">{pending ? 'Estou buscando os dados do bairro…' : phase ? phaseText[phase] : notice || reading.message}</p>
+    </footer>
   </Dialog>
 }

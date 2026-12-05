@@ -13,10 +13,13 @@ export function useVoice() {
   useEffect(() => () => {
     if (speech && utterance.current) { utterance.current = null; window.speechSynthesis.cancel() }
   }, [speech])
-  function speak(text: string) {
+  function speak(text: string, replace = false) {
     setMessage('')
     if (!speech) { setMessage('A leitura em áudio não está disponível neste navegador.'); return }
-    if (speaking) { stopSpeaking(); return }
+    if (utterance.current) {
+      stopSpeaking()
+      if (!replace) return
+    }
     const next = new SpeechSynthesisUtterance(text)
     next.lang = 'pt-BR'
     next.voice = window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase() === 'pt-br') ?? null

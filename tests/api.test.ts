@@ -44,9 +44,9 @@ test('pergunta usa o bairro falado e os dados do servidor', async () => {
   for (const fact of [`${valeria.chuva_acumulada_mm} mm`, '72 horas', 'Mock API', valeria.rotulo.toLowerCase(), 'simulad']) assert.ok(first.resposta.includes(fact))
   assert.ok((await ask('Qual a fonte?', first.bairro)).resposta.includes('Valéria'))
   assert.match((await ask('E São Caetano?')).resposta, /São Caetano.*[0-9]+ mm/)
-  assert.ok((await ask('Há ocorrências?')).resposta.includes('não fornece registros'))
+  assert.ok((await ask('Há ocorrências?')).resposta.includes('exemplo fictício'))
   assert.ok((await ask('Devo evacuar?')).resposta.includes('199'))
-  assert.ok((await ask('Quanto choveu em Recife?')).resposta.includes('não foi identificado'))
+  assert.ok((await ask('Quanto choveu em Recife?')).resposta.includes('Não encontrei'))
 })
 test('erros HTTP são tipados e usam códigos apropriados', async () => {
   for (const [response, status] of [

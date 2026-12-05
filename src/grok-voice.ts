@@ -15,7 +15,7 @@ const eventSchema = z.object({ type: z.string(), transcript: z.string().optional
   response: z.object({ id: z.string(), status: z.string(), output: z.array(z.object({
     content: z.array(z.object({ type: z.string(), transcript: z.string().optional() })).optional(),
   })).optional() }).optional() })
-const instructions = 'Responda em português brasileiro. A aplicação fornece cada frase para leitura.'
+const instructions = 'Leia o texto da aplicação em português do Brasil, com ritmo natural, pausas breves e tom calmo e acolhedor. Reproduza o texto fornecido integralmente.'
 const config = {
   instructions, voice: 'eve', turn_detection: null,
   audio: { input: { format: { type: 'audio/pcm', rate }, transcription: { model: 'grok-transcribe', language_hint: 'pt-BR' } },
