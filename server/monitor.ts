@@ -7,7 +7,7 @@ export const levels = {
   observacao: { legacy: 'normal', rotulo: 'Observação', cor: '#15803D', resumo: 'Volume baixo na simulação.', orientacao: 'Acompanhe os boletins oficiais.' },
   atencao: { legacy: 'attention', rotulo: 'Atenção', cor: '#CA8A04', resumo: 'Volume moderado na simulação.', orientacao: 'Redobre a atenção, especialmente em áreas vulneráveis.' },
   alerta: { legacy: 'alert', rotulo: 'Alerta', cor: '#EA580C', resumo: 'Volume alto na simulação.', orientacao: 'Acompanhe atentamente as orientações da Defesa Civil.' },
-  alerta_maximo: { legacy: 'critical', rotulo: 'Alerta máximo', cor: '#B91C1C', resumo: 'Volume muito alto na simulação.', orientacao: 'Consulte imediatamente os comunicados oficiais e siga as orientações das autoridades.' },
+  alerta_maximo: { legacy: 'critical', rotulo: 'Alerta máximo', cor: '#B91C1C', resumo: 'Volume muito alto na simulação.', orientacao: 'Em caso de alerta real, siga as orientações da Defesa Civil. Se houver indicação para sair, procure um abrigo próximo indicado pela Defesa Civil.' },
   desconhecido: { legacy: 'unknown', rotulo: 'Sem dados', cor: '#475569', resumo: 'Não há medição válida para este bairro.', orientacao: 'Consulte os canais oficiais para obter informações.' },
 } as const
 

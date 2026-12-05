@@ -32,6 +32,7 @@ test('catálogo, compatibilidade com ?id, detalhes, monitoramento e ocorrências
     const m = monitoringSchema.parse(await (await get(base + '/monitoramento')).json())
     assert.deepEqual(m, item.monitoramento)
     assert.equal(m.alerta_oficial, false)
+    assert.equal(m.orientacao.includes('abrigo próximo'), m.nivel === 'alerta_maximo')
     assert.deepEqual(occurrencesSchema.parse(await (await get(base + '/ocorrencias')).json()).ocorrencias, [])
   }
 })

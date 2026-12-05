@@ -166,6 +166,7 @@ export default function CityMap({ active, records, focusRequest, onSelect, onLis
       <div>
         <strong>{active.name}</strong>
         <p>{mode === 'demonstracao' ? example.description : `${rainfall(active.monitoramento)} de chuva ilustrativa em 72 horas`}</p>
+        {mode === 'demonstracao' && example.guidance && <p><strong>{example.guidance}</strong></p>}
       </div>
       <span>{mode === 'demonstracao' ? 'Ocorrência fictícia' : active.monitoramento.rotulo}</span>
     </article>
