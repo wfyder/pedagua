@@ -1,5 +1,7 @@
 # Pé d'agua
 
+[Acessar o Pé d’Água na Vercel](https://pe-dagua.vercel.app)
+
 Protótipo independente de monitoramento climático de Salvador. O catálogo, as datas e as medições são fictícios. A janela de 72 horas e os limites servem exclusivamente à demonstração.
 
 ## Executar
