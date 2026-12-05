@@ -75,7 +75,7 @@ export default function App() {
     <div className="simulation"><FlaskConical size={16} aria-hidden="true" /><span><strong>CHUVA SIMULADA</strong><span className="simulation-divider" aria-hidden="true">·</span> Protótipo independente, sem vínculo oficial com a Prefeitura de Salvador ou a Codesal.</span></div>
     <header className="site-header">
       <div className="shell header-inner">
-        <div className="brand"><span className="brand-icon"><img src="/logo-pedagua.png" alt="" width={46} height={46} /></span><div><strong>Pé d'agua</strong><small>Monitoramento climático · Salvador, BA</small></div></div>
+        <div className="brand"><span className="brand-icon"><span className="brand-image"><img src="/logo-pedagua.png" alt="" width={46} height={46} /></span></span><div><strong>Pé d'agua</strong><small>Monitoramento climático · Salvador, BA</small></div></div>
         <div className="access-tools" aria-label="Acessibilidade">
           <button className="icon-button font-normal" aria-label="Fonte normal" aria-pressed={!large} onClick={() => setLarge(false)}>A</button>
           <button className="icon-button" aria-label="Aumentar fonte" aria-pressed={large} onClick={() => setLarge(true)}>A+</button>
