@@ -1,9 +1,9 @@
 import { introductions, parseIntroduction } from './assistant.ts'
 
 export async function generateIntroduction() {
-  const endpoint = process.env.GEOCODESAL_LLM_URL
-  const token = process.env.GEOCODESAL_LLM_TOKEN
-  const model = process.env.GEOCODESAL_LLM_MODEL
+  const endpoint = process.env.PEDAGUA_LLM_URL || process.env.GEOCODESAL_LLM_URL
+  const token = process.env.PEDAGUA_LLM_TOKEN || process.env.GEOCODESAL_LLM_TOKEN
+  const model = process.env.PEDAGUA_LLM_MODEL || process.env.GEOCODESAL_LLM_MODEL
   if (!endpoint || !token || !model) return undefined
 
   try {

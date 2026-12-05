@@ -70,7 +70,7 @@ export default function App() {
     <div className="simulation"><FlaskConical size={16} aria-hidden="true" /><span><strong>CHUVA SIMULADA</strong><span className="simulation-divider" aria-hidden="true">·</span> Protótipo independente, sem vínculo oficial com a Prefeitura de Salvador ou a Codesal.</span></div>
     <header className="site-header">
       <div className="shell header-inner">
-        <div className="brand"><span className="brand-icon"><CloudRain size={25} aria-hidden="true" /></span><div><strong>GeoCodesal<span>+</span></strong><small>Monitoramento climático · Salvador, BA</small></div></div>
+        <div className="brand"><span className="brand-icon"><CloudRain size={25} aria-hidden="true" /></span><div><strong>Pé d'agua</strong><small>Monitoramento climático · Salvador, BA</small></div></div>
         <div className="access-tools" aria-label="Acessibilidade">
           <button className="icon-button font-normal" aria-label="Fonte normal" aria-pressed={!large} onClick={() => setLarge(false)}>A</button>
           <button className="icon-button" aria-label="Aumentar fonte" aria-pressed={large} onClick={() => setLarge(true)}>A+</button>
@@ -99,7 +99,7 @@ export default function App() {
             <div className="district-title"><h2>{active.name}</h2><span className="muted">Salvador, BA</span></div>
             <div className="level-row"><span>Nível demonstrativo</span><Status district={active} /></div>
             <div className="rain"><div><Droplets size={19} aria-hidden="true" /> Chuva ilustrativa em {details.periodo_horas} horas</div><strong>{rainfall(details)}</strong><p>{details.resumo}</p></div>
-            <dl className="metadata"><div><dt>Fonte</dt><dd>Simulação GeoCodesal+</dd></div><div><dt>Data do cenário</dt><dd>{timestamp(details)}</dd></div></dl>
+            <dl className="metadata"><div><dt>Fonte</dt><dd>Simulação Pé d'agua</dd></div><div><dt>Data do cenário</dt><dd>{timestamp(details)}</dd></div></dl>
             <div className={`guidance ${active.nivel}`}><TriangleAlert size={19} aria-hidden="true" /><p>{details.orientacao}</p></div>
           </article>
           <button className="button primary listen" onClick={() => voice.speak(`${active.name}, Salvador. Nível demonstrativo: ${details.rotulo}. ${details.resumo} Fonte: ${details.fonte}. Chuva em ${details.periodo_horas} horas: ${rainfall(details)}. ${details.orientacao} ${safety}`)}>{voice.speaking ? <AudioLines size={20} /> : <Volume2 size={20} />}{voice.speaking ? 'Parar leitura' : 'Ouvir informações deste bairro'}</button>

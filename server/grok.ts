@@ -5,7 +5,7 @@ import { HttpError } from './http.ts'
 const sessions = new Map<string, number>()
 let resetAt = 0
 export function guardVoiceSession(req: Request, now = Date.now()) {
-  if (req.headers.get('sec-fetch-site') === 'cross-site') throw new HttpError(403, 'Abra a conversa no GeoCodesal+.')
+  if (req.headers.get('sec-fetch-site') === 'cross-site') throw new HttpError(403, 'Abra a conversa no Pé d\'agua.')
   if (now >= resetAt) { sessions.clear(); resetAt = now + 60000 }
   const client = req.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() || 'local'
   const count = sessions.get(client) ?? 0

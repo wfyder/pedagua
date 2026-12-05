@@ -5,7 +5,7 @@ import { apiPlugin } from './server/vite-api'
 import { catalog, levels } from './server/monitor'
 
 export default defineConfig(({ mode }) => {
-  const variables = loadEnv(mode, process.cwd(), ['XAI_', 'GEOCODESAL_'])
+  const variables = loadEnv(mode, process.cwd(), ['XAI_', 'PEDAGUA_', 'GEOCODESAL_'])
   for (const [key, value] of Object.entries(variables)) process.env[key] ??= value
   return {
     plugins: [apiPlugin(), react(), tailwind()],

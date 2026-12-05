@@ -15,6 +15,6 @@ const middleware: Connect.NextHandleFunction = (req, res, next) => {
   }).catch(next)
 }
 export function apiPlugin(): Plugin {
-  return { name: 'geocodesal-api', configureServer(server) { server.middlewares.use(middleware) },
+  return { name: 'pedagua-api', configureServer(server) { server.middlewares.use(middleware) },
     configurePreviewServer(server) { server.middlewares.use(middleware) } }
 }

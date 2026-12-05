@@ -1,4 +1,4 @@
-# GeoCodesal+
+# Pé d'agua
 
 Protótipo independente de monitoramento climático de Salvador. O catálogo, as datas e as medições são fictícios. A janela de 72 horas e os limites servem exclusivamente à demonstração.
 
@@ -44,7 +44,7 @@ Ao selecionar **Conversar por voz**, o navegador solicita o microfone, obtém um
 
 A leitura opcional de cartões e respostas já exibidas usa a síntese de voz do navegador. A classificação e a resposta de texto funcionam mesmo quando o serviço de voz está indisponível. A compatibilidade com TalkBack e VoiceOver ainda exige testes em dispositivos.
 
-A integração de abertura opcional do frontend original continua disponível por meio de `GEOCODESAL_LLM_URL`, `GEOCODESAL_LLM_TOKEN` e `GEOCODESAL_LLM_MODEL` no servidor. O provedor pode selecionar apenas uma frase pré-aprovada. Sem configuração, a resposta usa a abertura local.
+A integração de abertura opcional do frontend original continua disponível por meio de `PEDAGUA_LLM_URL`, `PEDAGUA_LLM_TOKEN` e `PEDAGUA_LLM_MODEL` no servidor. O provedor pode selecionar apenas uma frase pré-aprovada. Sem configuração, a resposta usa a abertura local.
 
 As regras estão em `server/monitor.ts` e `server/assistant.ts`, os schemas em `shared/contracts.ts`, o roteamento em `server/routes.ts` e a emissão de tokens em `server/grok.ts`. No cliente, `src/services.ts` concentra as chamadas HTTP e `src/grok-voice.ts` controla a conversa. [Documentação de voz da xAI](https://docs.grok.com/developers/model-capabilities/audio/speech-to-speech) · [Tokens efêmeros](https://docs.grok.com/developers/model-capabilities/audio/ephemeral-tokens)
 

@@ -73,7 +73,7 @@ export function Assistant({ close, district }: { close: () => void; district: Di
     void call.start()
   }
 
-  return <Dialog title="Assistente GeoCodesal+" close={close}>
+  return <Dialog title="Assistente Pé d'agua" close={close}>
     <p className="dialog-note">Bairro selecionado: <strong>{district.name}</strong>. Faça uma pergunta sobre os dados simulados.</p>
     <div className="conversation" role="log" aria-label="Conversa">
       {messages.length === 0 && <p className="reply">Você pode perguntar “Quanto choveu em Valéria?” ou “Qual é o nível em Bom Juá?”.</p>}
