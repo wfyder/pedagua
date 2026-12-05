@@ -5,12 +5,28 @@ import { catalog, occurrences } from './monitor.ts'
 export const introductions = ['Pelo cenário simulado,', 'Na nossa simulação,', 'Aqui na simulação,'] as const
 export const parseIntroduction = (value: unknown) => introductions.find(option => option === value)
 
+function citywideRainReply() {
+  const ranked = catalog.bairros
+    .filter(item => item.monitoramento.chuva_acumulada_mm !== null)
+    .sort((a, b) => (b.monitoramento.chuva_acumulada_mm ?? 0) - (a.monitoramento.chuva_acumulada_mm ?? 0))
+  const first = ranked[0]
+  if (!first) return 'A simulação está sem dados para comparar os bairros de Salvador.'
+
+  const reading = first.monitoramento
+  const sameLevel = ranked.filter(item => item.monitoramento.nivel === reading.nivel).length
+  const lead = `Em Salvador, o maior acumulado simulado é em ${first.name}, com ${rainfall(reading)} em ${reading.periodo_horas} horas.`
+  const level = `O nível mais alto do cenário é ${reading.rotulo.toLowerCase()}.`
+  return sameLevel > 1 ? `${lead} ${level} Ao todo, ${sameLevel} bairros estão nesse nível.` : `${lead} ${level}`
+}
+
 export function assistantReply(question: string, district: District) {
   const query = normalize(question).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
   const named = [...catalog.bairros].sort((a,b) => b.name.length - a.name.length).find(item => (' ' + query + ' ').includes(' ' + normalize(item.name) + ' '))
   const target = named ?? district
   const m = target.monitoramento
   const finalizar = /^(?:e isso(?: mesmo)?|so isso(?: mesmo)?|era so isso|por enquanto e so|tchau|ate logo|pode encerrar)(?: (?:obrigad[oa]|valeu))?$/.test(query)
+  const citywide = /\b(?:salvador|(?:toda a|toda|a) cidade|todos os bairros|em geral)\b/.test(query)
+  const comparison = /\b(?:pior|piores|maior|maiores|mais|critico|criticos|grave|graves)\b/.test(query)
   let resposta: string
   if (finalizar) {
     resposta = 'Tudo certo. Até mais!'
@@ -28,6 +44,8 @@ export function assistantReply(question: string, district: District) {
     resposta = `Quer achar ${target.name} no mapa? Busque pelo nome e escolha a camada Chuva simulada. O acumulado aparece no cartão do bairro.`
   } else if (/^(?:e )?(?:qual (?:e )?)?(?:a )?(?:fonte|de onde vem os dados|de onde vieram os dados|esses dados sao reais|os dados sao reais)$/.test(query)) {
     resposta = `A chuva que aparece em ${target.name} é ilustrativa. O número representa o total de ${m.periodo_horas} horas no nosso cenário.`
+  } else if (!named && comparison && (citywide || /\bqual (?:e )?o bairro\b/.test(query))) {
+    resposta = citywideRainReply()
   } else if (!named && /\b(?:em|no bairro|na regiao)\s+(?!meu bairro\b|salvador\b|areas?\b|caso\b)[a-z ]+$/.test(query)) {
     resposta = 'Não encontrei esse local na lista. Pode me dizer o nome de um bairro de Salvador?'
   } else if (/\b(ocorrencias?|incidentes?)\b/.test(query) && !occurrences(target.id).ocorrencias.length) {

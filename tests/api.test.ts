@@ -51,6 +51,14 @@ test('pergunta usa o bairro falado e os dados do servidor', async () => {
   assert.doesNotMatch(first.resposta, /Mock API|Fonte:/)
   const ondina = await ask('Eu quero saber onde tá chovendo na Ondina.')
   assert.match(ondina.resposta, /Ondina.*bairro inteiro/)
+  const city = await ask('E Salvador todo, qual tá no pior nível?', ondina.bairro)
+  const bairros = catalogSchema.parse(await (await get('bairros')).json()).bairros
+  const highest = [...bairros].sort((a, b) => (b.reading.mm ?? 0) - (a.reading.mm ?? 0))[0]!
+  assert.ok(city.resposta.includes(highest.name))
+  assert.ok(city.resposta.includes(`${highest.reading.mm} mm`))
+  assert.equal(city.bairro, 'ondina')
+  assert.match((await ask('E aqui, quanto choveu?', city.bairro)).resposta, /Ondina/)
+
   assert.match((await ask('Eu não tô vendo não.', ondina.bairro)).resposta, /Ondina no mapa/)
   assert.ok((await ask('Qual a fonte?', first.bairro)).resposta.includes('Valéria'))
   assert.match((await ask('E São Caetano?')).resposta, /São Caetano.*[0-9]+ mm/)
